@@ -12,8 +12,8 @@
   {
    "ayah": 0,
    "file": "076_000.mp3",
-   "start": -7.6,
-   "end": -3.8,
+   "start": -3.8,
+   "end": 0.0,
    "duration": 3.8,
    "content": "basmala",
    "borrowed_from": "077/077_000.mp3"
@@ -237,7 +237,7 @@
   }
  ],
  "total_duration": 338.131,
- "source_duration": 341.93,
+ "source_duration": 338.13,
  "gap_audit": {
   "filled": [
    {
@@ -259,7 +259,7 @@
   "kind": "extend",
   "text": ""
  },
- "s0": -7.6,
+ "s0": -3.8,
  "basmala_file": "076_000.mp3",
  "basmala_borrowed": "077/077_000.mp3"
 }
