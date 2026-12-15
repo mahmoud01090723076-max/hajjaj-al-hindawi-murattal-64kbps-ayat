@@ -1,10 +1,10 @@
 boundary,time,status,level,tail,head,moved,note
-0,4.28,PASS,,0.1,-0.1,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
+0,6.42,PASS_ACOUSTIC,,0.1,-0.1,madd_end,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge | asr hole of 2.16s after the cut holds the rest of the ayah; cut moved after it"
 1,10.87,PASS,-36.4,0.34,0.5,,
 2,16.52,PASS,-38.0,0.63,0.25,,
 3,26.495,PASS,-35.6,0.705,0.395,,
 4,41.27,PASS,-36.8,0.6,0.44,,
-5,50.585,PASS,-37.5,0.595,0.725,,
+5,50.99,PINNED_LOW_SILENCE,-37.5,0.595,0.725,madd_end,cut 51.245 sat inside wantalaqa (51.16-52.56); pinned in the gap after rajim (madd tail ends 50.82)
 6,64.575,PASS,-32.4,0.645,0.315,,
 7,75.31,PASS,-34.2,0.58,0.64,,
 8,89.765,PASS,-32.5,0.515,0.405,,
@@ -13,7 +13,7 @@ boundary,time,status,level,tail,head,moved,note
 11,116.645,PASS,-36.7,0.575,0.385,,
 12,125.715,PASS,-41.1,0.625,0.435,,
 13,135.46,MAWSUL,-14.0,0.15,0.15,mawsu_l,
-14,141.86,MAWSUL,-22.2,0.15,0.15,mawsu_l,
+14,142.0,MAWSUL,-22.2,0.15,0.15,madd_end,"mawsu_l: cut was inside 'عقاب', moved after it"
 15,155.815,PASS_TIGHT,-30.3,0.245,0.055,,
 16,163.12,MAWSUL,-16.4,0.15,0.15,mawsu_l,
 17,175.665,PASS,-35.5,0.595,0.485,,
@@ -21,14 +21,14 @@ boundary,time,status,level,tail,head,moved,note
 19,191.655,PASS,-35.0,0.525,0.455,,
 20,199.29,PASS,-33.3,0.68,0.36,,
 21,205.845,PASS,-35.1,0.755,0.385,,
-22,235.68,PASS,-37.9,0.67,4.52,,
+22,236.7,PINNED_LOW_SILENCE,-37.9,0.67,4.52,madd_end,cut 237.000 sat inside hadha (236.72-237.62); pinned just after inna (ends 236.72)
 23,253.275,PASS,-35.1,0.615,0.185,,
 24,288.665,PASS,-35.9,0.645,0.455,,
 25,298.95,PASS,-36.1,0.57,0.85,,
 26,330.34,PASS,-38.4,0.915,13.765,boundary_fix,
 27,348.865,PASS,-34.5,0.545,0.415,,
 28,361.13,PASS,-29.2,0.53,0.35,,
-29,373.93,MAWSUL,-19.1,0.15,0.15,mawsu_l,
+29,373.9,PINNED_LOW_SILENCE,-19.1,0.15,0.15,madd_end,cut 374.130 sat inside wawahabna (373.93-375.79); pinned just after al-albab (ends 373.93)
 30,384.825,PASS,-42.2,0.145,0.155,,
 31,390.49,MAWSUL,-14.6,0.15,0.15,mawsu_l,
 32,403.625,PASS,-41.0,0.685,0.415,,
@@ -83,7 +83,7 @@ boundary,time,status,level,tail,head,moved,note
 81,837.47,PASS,-35.6,0.59,0.45,,
 82,843.595,PASS,-36.3,0.495,0.425,,
 83,848.395,PASS,-33.4,0.555,0.405,,
-84,852.86,PASS,-34.6,0.9,1.9,,
+84,852.95,PINNED_LOW_SILENCE,-34.6,0.9,1.9,madd_end,"cut 853.320 sat inside the first word of ayah 85 (853.21-853.79, ASR splits la-amla-anna); pinned after aqul (madd tail ends 852.79)"
 85,863.235,PASS,-32.4,0.455,0.425,,
 86,875.965,PASS,-33.9,0.485,0.455,,
 87,880.725,PASS,-36.1,0.485,0.455,,

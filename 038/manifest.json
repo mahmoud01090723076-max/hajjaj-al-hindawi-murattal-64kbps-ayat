@@ -13,16 +13,16 @@
    "ayah": 0,
    "file": "038_000.mp3",
    "start": 0.0,
-   "end": 4.28,
-   "duration": 4.28,
+   "end": 6.42,
+   "duration": 6.42,
    "content": "basmala"
   },
   {
    "ayah": 1,
    "file": "038_001.mp3",
-   "start": 4.28,
+   "start": 6.42,
    "end": 10.87,
-   "duration": 6.59
+   "duration": 4.45
   },
   {
    "ayah": 2,
@@ -49,15 +49,15 @@
    "ayah": 5,
    "file": "038_005.mp3",
    "start": 41.27,
-   "end": 50.585,
-   "duration": 9.315
+   "end": 50.99,
+   "duration": 9.72
   },
   {
    "ayah": 6,
    "file": "038_006.mp3",
-   "start": 50.585,
+   "start": 50.99,
    "end": 64.575,
-   "duration": 13.99
+   "duration": 13.585
   },
   {
    "ayah": 7,
@@ -112,15 +112,15 @@
    "ayah": 14,
    "file": "038_014.mp3",
    "start": 135.46,
-   "end": 141.86,
-   "duration": 6.4
+   "end": 142.0,
+   "duration": 6.54
   },
   {
    "ayah": 15,
    "file": "038_015.mp3",
-   "start": 141.86,
+   "start": 142.0,
    "end": 155.815,
-   "duration": 13.955
+   "duration": 13.815
   },
   {
    "ayah": 16,
@@ -168,15 +168,15 @@
    "ayah": 22,
    "file": "038_022.mp3",
    "start": 205.845,
-   "end": 235.68,
-   "duration": 29.835
+   "end": 236.7,
+   "duration": 30.855
   },
   {
    "ayah": 23,
    "file": "038_023.mp3",
-   "start": 235.68,
+   "start": 236.7,
    "end": 253.275,
-   "duration": 17.595
+   "duration": 16.575
   },
   {
    "ayah": 24,
@@ -217,15 +217,15 @@
    "ayah": 29,
    "file": "038_029.mp3",
    "start": 361.13,
-   "end": 373.93,
-   "duration": 12.8
+   "end": 373.9,
+   "duration": 12.77
   },
   {
    "ayah": 30,
    "file": "038_030.mp3",
-   "start": 373.93,
+   "start": 373.9,
    "end": 384.825,
-   "duration": 10.895
+   "duration": 10.925
   },
   {
    "ayah": 31,
@@ -602,15 +602,15 @@
    "ayah": 84,
    "file": "038_084.mp3",
    "start": 848.395,
-   "end": 852.86,
-   "duration": 4.465
+   "end": 852.95,
+   "duration": 4.555
   },
   {
    "ayah": 85,
    "file": "038_085.mp3",
-   "start": 852.86,
+   "start": 852.95,
    "end": 863.235,
-   "duration": 10.375
+   "duration": 10.285
   },
   {
    "ayah": 86,
