@@ -94,15 +94,14 @@ def main():
             start, end = float(ay["start"]), float(ay["end"])
             dst = os.path.join(od, ay["file"])
             if args.copy:
-                # One explicit formula, applied once, never a second pass: the start is
-                # floored to a whole master frame and the end is ceiled to one and then
-                # extended by a whole frame. A stream copy can only cut on the master's
-                # own 26.122 ms frames and the 64k file is gapless-trimmed to the exact
-                # span, so this is what keeps the 128k file from ever being shorter than
-                # its 64k twin (the extra frame is the neighbouring ayah's own audio:
-                # silence at a normal boundary).
+                # A stream copy can only cut on the master's own 26.122 ms frames, so the
+                # start is floored and the end ceiled: the file then covers the whole
+                # [start, end] span and never reaches more than one frame past the ayah.
+                # No extra frame: one more frame at the tail is the next ayah's own onset
+                # (measured at -7.7 dB on 043_088), worse than being a few milliseconds
+                # short of the 64k file's LAME-padded duration.
                 head = int(start / FRAME) * FRAME
-                tail = -int(-end / FRAME) * FRAME + FRAME
+                tail = -int(-end / FRAME) * FRAME
                 span = tail - head
             else:
                 head, span = start, end - start
@@ -110,11 +109,19 @@ def main():
             d128 = encode(src, head, span, dst, args)
             total += d128
             worst = max(worst, abs(d128 - d64))
-            # A 128k file may never be shorter than its 64k counterpart: the copy must
-            # not drop audio the 64k file holds. On the long side a stream copy can only
-            # be a whole master frame longer, so three frames (floored head, ceiled tail,
-            # the extra frame) is the ceiling; past that the two files do not match.
-            if d128 < d64 - 0.0005:
+            # The acceptance is the ayah's own span, not the 64k duration: the 64k file
+            # carries LAME's gapless padding, so comparing durations measures the
+            # encoder. What matters is that the copy holds all of [start, end] and at
+            # most one frame beyond it (the least a stream copy can overshoot).
+            if args.copy:
+                need = end - start
+                if d128 < need - 0.001:
+                    bad_dur.append((s, ay["file"], "shorter than its span",
+                                    round(need, 3), round(d128, 3)))
+                elif d128 - need > FRAME + 0.006:
+                    bad_dur.append((s, ay["file"], "more than one frame past the end",
+                                    round(need, 3), round(d128, 3)))
+            elif d128 < d64 - 0.0005:
                 bad_dur.append((s, ay["file"], round(d64, 3), round(d128, 3), "shorter than 64k"))
             elif d128 - d64 > 3 * FRAME:
                 bad_dur.append((s, ay["file"], round(d64, 3), round(d128, 3), "longer than 3 frames"))
@@ -127,7 +134,7 @@ def main():
               % (s, len(man["ayahs"]), total, span, total - span), flush=True)
 
     print("\nworst per-file delta vs 64k: %+.0f ms" % (worst * 1000))
-    print("duration failures (128k shorter than 64k, or longer than 3 frames): %d %s"
+    print("duration failures (copy outside [span, span+1 frame]): %d %s"
           % (len(bad_dur), bad_dur[:10]))
     print("edge-silence failures (first/last 40 ms > %.0f dB): %d %s"
           % (args.edge_db, len(bad_edge), bad_edge[:20]))
