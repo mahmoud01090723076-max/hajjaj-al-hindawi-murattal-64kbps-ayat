@@ -1,0 +1,143 @@
+{
+ "surah": 60,
+ "ayah_count": 13,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/work/src/060.mp3",
+ "end_of_recitation": 472.46,
+ "watermark_found": false,
+ "watermark_score": 0.0,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "060_000.mp3",
+   "start": 0.1,
+   "end": 3.79,
+   "duration": 3.69,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "060_001.mp3",
+   "start": 3.79,
+   "end": 66.165,
+   "duration": 62.375
+  },
+  {
+   "ayah": 2,
+   "file": "060_002.mp3",
+   "start": 66.165,
+   "end": 86.58,
+   "duration": 20.415
+  },
+  {
+   "ayah": 3,
+   "file": "060_003.mp3",
+   "start": 86.58,
+   "end": 104.89,
+   "duration": 18.31
+  },
+  {
+   "ayah": 4,
+   "file": "060_004.mp3",
+   "start": 104.89,
+   "end": 176.16,
+   "duration": 71.27
+  },
+  {
+   "ayah": 5,
+   "file": "060_005.mp3",
+   "start": 176.16,
+   "end": 192.505,
+   "duration": 16.345
+  },
+  {
+   "ayah": 6,
+   "file": "060_006.mp3",
+   "start": 192.505,
+   "end": 211.36,
+   "duration": 18.855
+  },
+  {
+   "ayah": 7,
+   "file": "060_007.mp3",
+   "start": 211.36,
+   "end": 228.96,
+   "duration": 17.6
+  },
+  {
+   "ayah": 8,
+   "file": "060_008.mp3",
+   "start": 228.96,
+   "end": 252.395,
+   "duration": 23.435
+  },
+  {
+   "ayah": 9,
+   "file": "060_009.mp3",
+   "start": 252.395,
+   "end": 279.415,
+   "duration": 27.02
+  },
+  {
+   "ayah": 10,
+   "file": "060_010.mp3",
+   "start": 279.415,
+   "end": 364.78,
+   "duration": 85.365
+  },
+  {
+   "ayah": 11,
+   "file": "060_011.mp3",
+   "start": 364.78,
+   "end": 392.09,
+   "duration": 27.31
+  },
+  {
+   "ayah": 12,
+   "file": "060_012.mp3",
+   "start": 392.09,
+   "end": 449.7,
+   "duration": 57.61
+  },
+  {
+   "ayah": 13,
+   "file": "060_013.mp3",
+   "start": 449.7,
+   "end": 472.46,
+   "duration": 22.76
+  }
+ ],
+ "total_duration": 472.36,
+ "source_duration": 472.36,
+ "gap_audit": {
+  "filled": [
+   {
+    "from": 330.78,
+    "to": 338.44,
+    "speech": 7.28,
+    "words": 3,
+    "transcribed": 24
+   },
+   {
+    "from": 416.0,
+    "to": 420.44,
+    "speech": 3.29,
+    "words": 1,
+    "transcribed": 27
+   }
+  ],
+  "inside_ayah": [],
+  "remaining": []
+ },
+ "s0": 0.1,
+ "basmala_file": "060_000.mp3",
+ "tail_cut": {
+  "from": 471.88,
+  "to": 472.46,
+  "seconds": 0.58,
+  "kind": "extend",
+  "text": ""
+ }
+}
