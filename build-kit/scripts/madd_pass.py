@@ -194,12 +194,17 @@ def main():
     # 7/19/24/25 were cut at the new time but recorded at the old one this way.
     repaired = 0
     for key, d in done.items():
-        if d.get("decision") not in ("moved", "moved_after_gap"):
+        if d.get("decision") not in ("moved", "moved_after_gap", "snap"):
             continue
         try:
             k = int(key)
             new_t = round(float(d.get("time")), 3)
         except (TypeError, ValueError):
+            continue
+        if k in pins:
+            # a hand-chosen boundary is immune: madd.jsonl may hold an older decision
+            # from before the pin was written, and re-cutting from it would silently
+            # undo the pin on every re-run
             continue
         if k not in range(1, len(ay)):
             continue
@@ -478,6 +483,12 @@ def main():
             row.update(time=best, status="SNAP",
                        note="SNAP: moved %+.3f s from %.3f to the deepest point (%.1f dB -> %.1f dB)"
                             % (best - t0, t0, cur, float(dbs[j])))
+        # the snap is a decision like any other: without a record of it, a later
+        # boundary_fix re-places the boundary from words.json and the snap is lost
+        with open(jl_path, "a", encoding="utf-8") as jl2:
+            jl2.write(json.dumps({"boundary": k, "time": best, "old_time": t0,
+                                  "level": round(float(dbs[j]), 1), "decision": "snap"},
+                                 ensure_ascii=False) + "\n")
         moved += 1
         snapped += 1
     if snapped:
@@ -496,7 +507,7 @@ def main():
                     str(r.get("status", "")).upper() in ("SNAP", "SNAP_NONE", "MAWSUL"):
                 if str(r.get("boundary", "")).isdigit():
                     touched.add(int(r["boundary"]))
-        for k in sorted(touched):
+        for k in sorted(touched - pins):
             left, right = k - 1 + offset, k + offset
             if not (0 <= left < len(ay) and 0 <= right < len(ay)):
                 continue
