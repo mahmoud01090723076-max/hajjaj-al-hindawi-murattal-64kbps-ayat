@@ -252,6 +252,16 @@ def main():
                 with open(done_path, "a", encoding="utf-8") as fh:
                     fh.write(json.dumps({"from": round(a, 3), "to": round(b, 3),
                                          "speech": round(sp, 3), "words": added}) + "\n")
+                # Persist the fill immediately. This pass used to write words.json only
+                # at the end, so a killed run lost every fill while gap_audit.jsonl kept
+                # them marked done - the next run then skipped them and the surah passed
+                # with the gaps still empty. Atomic write, so a kill mid-write is safe.
+                _tmp = words_path + ".tmp"
+                data["words"] = words
+                data["spans"] = [[round(float(w[0]), 3), round(float(w[1]), 3), w[2].strip()]
+                                 for w in words]
+                json.dump(data, open(_tmp, "w", encoding="utf-8"), ensure_ascii=False)
+                os.replace(_tmp, words_path)
         print("  round %d: %d gap(s) processed, %d word(s) added"
               % (rnd + 1, len(gaps), added_this_round), flush=True)
         if not added_this_round:
