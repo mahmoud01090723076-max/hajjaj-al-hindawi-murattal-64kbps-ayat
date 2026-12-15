@@ -6,5 +6,5 @@
  "window": 4.0,
  "fallback": 8.0,
  "passed": true,
- "manual": "boundaries 0,3,14,42,74 verified by transcribing both cut files; boundary 54 pinned at 404.74 (the cut at 402.85 fell inside 'الجنتين' and left 'دان' in the next file) and re-verified: 055_054 ends '...وجنى الجنتين دان', 055_055 starts 'فبأي آلاء ربكما تكذبان'"
+ "manual": "0,3,14,42,74 verified by transcribing both cut files; 54 pinned at 404.74 and 64 pinned at 484.94 (both cuts fell inside the ayah's last word)"
 }

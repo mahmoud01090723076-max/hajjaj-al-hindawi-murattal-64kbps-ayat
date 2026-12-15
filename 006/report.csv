@@ -97,7 +97,7 @@ boundary,time,status,level,tail,head,moved,note
 95,2133.63,PASS,-34.5,0.76,0.5,,
 96,2148.605,PASS,-35.0,0.515,0.525,,
 97,2165.475,PASS,-37.1,2.745,0.595,,
-98,2184.08,MAWSUL,-15.4,0.15,0.15,mawsu_l,
+98,2185.240,PINNED,-38.6,0.45,0.37,pinned,"PINNED: the cut was at 2184.080, inside the ayah's last word (ASR word timings around the cut put the word over the cut). Moved to 2185.24, the deepest frame before the next ayah's first word (-38.6 dB, silence (0.45, 0.37))."
 99,2254.835,PASS,-44.0,15.94,0.52,boundary_fix,
 100,2276.295,PASS_TIGHT,-33.1,0.265,0.035,,
 101,2295.685,PASS,-34.9,0.635,0.245,,
