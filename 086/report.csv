@@ -4,7 +4,7 @@ boundary,time,status,level,tail,head,moved,note
 2,14.745,PASS,-32.0,0.555,0.765,,
 3,18.005,PASS,-34.9,0.435,0.385,,
 4,24.72,PASS_TIGHT,-38.2,0.23,0.07,,
-5,30.28,MAWSUL,-11.0,0.15,0.15,mawsu_l,
+5,32.240,PINNED,-40.1,0.04,0.05,pinned,"PINNED: cut was 30.280, inside 'مما' (29.00-30.32) with ayah 5's last word 'خلق' (30.32-32.26) landing in file 6. Moved to 32.24, the frame just before ayah 6's 'خلق'. Re-cut: 086_005 ends '...فليعظر الإنسان مما خلق' and 086_006 starts with ayah 6 ('من ماء دافق')."
 6,38.015,PASS_TIGHT,-38.3,0.265,0.035,,
 7,45.505,PASS_TIGHT,-31.0,0.275,0.025,,
 8,50.9,PASS,-37.1,0.15,0.15,,

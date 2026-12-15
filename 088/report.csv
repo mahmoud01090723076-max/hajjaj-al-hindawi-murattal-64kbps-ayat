@@ -10,7 +10,7 @@ boundary,time,status,level,tail,head,moved,note
 8,41.06,PASS,-31.4,0.15,0.15,,
 9,43.75,PASS_TIGHT,-31.6,0.24,0.06,,
 10,47.72,PASS,-32.9,0.15,0.15,,
-11,50.57,MAWSUL,-13.1,0.72,0.72,mawsu_l,
+11,51.400,PINNED,-35.0,0.05,0.51,pinned,"PINNED: cut was 50.570, inside 'لاغية' (49.97-51.21). Moved to 51.40 (-35.0 dB, silence 0.05/0.51). Re-cut: 088_011 ends '...لا تسمع فيها لاغية' and 088_012 starts 'فيها عين جارية'."
 12,55.67,PASS_TIGHT,-28.9,0.24,0.06,,
 13,60.19,PASS_TIGHT,-30.3,0.76,0.1,,
 14,63.9,MAWSUL,-11.8,0.15,0.15,mawsu_l,

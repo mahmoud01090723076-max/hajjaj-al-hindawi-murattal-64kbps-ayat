@@ -1,0 +1,7 @@
+{
+ "15": {
+  "time": 159.22,
+  "status": "PINNED",
+  "reason": "PINNED: cut was 155.640, inside 'كانت' and before ayah 15's last word 'قواريرا' (155.66-159.16), so that word was landing in file 16. Moved to 159.22 (word edge on a mawsu_l join; level -21.6 dB). Re-cut: 076_015 ends '...وأكواب كانت قواريرا' and 076_016 starts with ayah 16 'قوارير من فضة'."
+ }
+}
