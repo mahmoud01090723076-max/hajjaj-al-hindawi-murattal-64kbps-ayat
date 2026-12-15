@@ -140,6 +140,20 @@ def gap_window(src, a, b, basmala_end=0.0):
     return new
 
 
+def short_window(src, a, b, span=(3.0, 15.0)):
+    """Re-transcribe a long gap with a short window anchored at its start.
+
+    On a long window whisper sometimes re-emits the speech from before the gap, so
+    every recovered word looks like a duplicate and the gap comes back with 0 kept
+    (seen on 002, 018, 057, 065, 069, 013, 026, 030). A short window started at the
+    gap's own start, with the offset carried through, returns the missing words with
+    their real times.
+    """
+    lo, hi = span
+    width = max(lo, min(hi, b - a + 0.6))
+    return transcribe_window(src, a - 0.15, width)
+
+
 def merge_keep_old(old_words, new_words, tol=0.03):
     """Add the recovered words to the old list without ever dropping an old word.
 
@@ -245,6 +259,16 @@ def main():
                                key=lambda w: (float(w[0]), float(w[1])))
                 added = len(words) - n_old
                 print("     kept %d of them, %d -> %d words" % (added, n_old, len(words)), flush=True)
+                if added == 0 and (b - a) > 2.0:
+                    # nothing survived the merge: try again from the gap's own start
+                    retry = short_window(src, a, b)
+                    if retry:
+                        n_old2 = len(words)
+                        words = sorted(merge_keep_old(words, retry),
+                                       key=lambda w: (float(w[0]), float(w[1])))
+                        added = len(words) - n_old2
+                        print("     short-window retry from %.2fs: kept %d of %d"
+                              % (a, added, len(retry)), flush=True)
                 added_this_round += added
                 filled.append({"from": round(a, 3), "to": round(b, 3),
                                "speech": round(sp, 3), "words": added,
@@ -326,6 +350,13 @@ def main():
                                               round(float(hit["end"]), 3)]})
         else:
             blocking.append((a, b, sp))
+    unfilled_long = [{"from": round(a, 3), "to": round(b, 3), "speech": round(sp, 3)}
+                     for a, b, sp in blocking if (b - a) > 2.0]
+    if unfilled_long:
+        print("surah %d: UNFILLED_LONG %d gap(s) need a human: %s"
+              % (args.surah, len(unfilled_long),
+                 ", ".join("%.2f-%.2f" % (g["from"], g["to"]) for g in unfilled_long)), flush=True)
+
     for g in inside_ayah:
         print("surah %d: asr_gap_inside_ayah ayah %d %.2f-%.2f (%.1fs of speech), accepted:"
               " the files are cut from the master" % (args.surah, g["ayah"], g["from"], g["to"], g["speech"]))
@@ -371,7 +402,8 @@ def main():
           % (args.surah, n_before, len(words), first_after, last_after))
     data["words"] = words
     data["spans"] = [[round(float(w[0]), 3), round(float(w[1]), 3), w[2].strip()] for w in words]
-    data["gap_audit"] = {"filled": filled, "inside_ayah": inside_ayah, "remaining": [
+    data["gap_audit"] = {"filled": filled, "inside_ayah": inside_ayah,
+                         "unfilled_long": unfilled_long, "remaining": [
         {"from": round(a, 3), "to": round(b, 3), "speech": round(sp, 3)}
         for a, b, sp in remaining]}
     json.dump(data, open(words_path, "w", encoding="utf-8"), ensure_ascii=False)
