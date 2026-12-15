@@ -13,7 +13,7 @@ boundary,time,status,level,tail,head,moved,note
 11,46.56,PASS,-38.7,0.45,0.35,,
 12,50.505,PASS,-37.4,0.595,0.305,,
 13,55.375,PASS_TIGHT,-30.0,0.245,0.055,,
-14,59.02,MAWSUL,-18.4,1.15,1.15,mawsu_l,
+14,59.290,MAWSUL,-24.0,1.15,1.15,mawsu_l,"mawsu_l join: «لبالمرصاد» spans to 59.29 and «فأما» starts there; the dip at 59.03-59.28 is INSIDE the word (its madd), so the only cut that does not split it is at the word onset 59.290"
 15,74.105,PASS_TIGHT,-33.3,0.235,0.065,,
 16,86.15,PASS,-38.4,2.26,0.16,,
 17,90.79,PASS,-39.0,0.18,0.12,,

@@ -13,7 +13,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 11,46.56,PASS,True,/,,,فبلد,,فكثرفه,,0,0,0.29,0.28,False,False,False,False,PASS,structural: cut between ayah 10 and 11 words,,,
 12,50.505,PASS,True,/,,,فهفسد,,فصبعلهم,,0,0,0.29,0.29,False,False,False,False,PASS,structural: cut between ayah 11 and 12 words,,,
 13,55.375,PASS_TIGHT,True,/,,,سطعذب,,نربك,,0,0,0.06,0.42,False,False,False,False,MAWSUL,structural: cut between ayah 12 and 13 words,,,
-14,59.02,MAWSUL,True,/,,,ربكلبلمرصد,,فمنسن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 13 and 14 words,,,
+14,59.29,MAWSUL,True,/,,,ربكلبلمرصد,,فمنسن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 13 and 14 words,,,
 15,74.105,PASS_TIGHT,True,/,,,ربكرمن,,مذ,,0,0,0.07,0.41,False,False,False,False,MAWSUL,structural: cut between ayah 14 and 15 words,,,
 16,86.15,PASS,True,/,,,ربهن,,كلبل,,0,0,0.17,0.33,False,False,False,False,PASS,structural: cut between ayah 15 and 16 words,,,
 17,90.79,PASS,True,/,,,تكرمنتم,,لتحضن,,0,0,0.13,0.4,False,False,False,False,MAWSUL,structural: cut between ayah 16 and 17 words,,,
@@ -29,3 +29,4 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 27,167.99,PASS,True,/,,,نفسمطمنه,,رجعل,,0,0,0.28,0.27,False,False,False,False,PASS,structural: cut between ayah 26 and 27 words,,,
 28,175.07,PASS_TIGHT,True,/,,,رضهمرضه,,فدخلف,,0,0,0.03,0.24,False,False,False,False,MAWSUL,structural: cut between ayah 27 and 28 words,,,
 29,178.78,PASS,True,/,,,فعبد,,دخلجنت,,0,0,0.38,0.13,False,False,False,False,MAWSUL,structural: cut between ayah 28 and 29 words,,,
+31,181.97,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah,,,
