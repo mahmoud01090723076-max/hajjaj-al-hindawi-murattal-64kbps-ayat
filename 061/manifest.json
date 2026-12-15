@@ -1,0 +1,130 @@
+{
+ "surah": 61,
+ "ayah_count": 14,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/downloads/src/061.mp3",
+ "end_of_recitation": 287.52,
+ "watermark_found": false,
+ "watermark_score": 0.0,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "061_000.mp3",
+   "start": 0.0,
+   "end": 4.19,
+   "duration": 4.19,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "061_001.mp3",
+   "start": 4.19,
+   "end": 14.09,
+   "duration": 9.9
+  },
+  {
+   "ayah": 2,
+   "file": "061_002.mp3",
+   "start": 14.09,
+   "end": 23.225,
+   "duration": 9.135
+  },
+  {
+   "ayah": 3,
+   "file": "061_003.mp3",
+   "start": 23.225,
+   "end": 32.375,
+   "duration": 9.15
+  },
+  {
+   "ayah": 4,
+   "file": "061_004.mp3",
+   "start": 32.375,
+   "end": 47.055,
+   "duration": 14.68
+  },
+  {
+   "ayah": 5,
+   "file": "061_005.mp3",
+   "start": 47.055,
+   "end": 73.175,
+   "duration": 26.12
+  },
+  {
+   "ayah": 6,
+   "file": "061_006.mp3",
+   "start": 73.175,
+   "end": 113.52,
+   "duration": 40.345
+  },
+  {
+   "ayah": 7,
+   "file": "061_007.mp3",
+   "start": 113.52,
+   "end": 130.12,
+   "duration": 16.6
+  },
+  {
+   "ayah": 8,
+   "file": "061_008.mp3",
+   "start": 130.12,
+   "end": 143.455,
+   "duration": 13.335
+  },
+  {
+   "ayah": 9,
+   "file": "061_009.mp3",
+   "start": 143.455,
+   "end": 158.915,
+   "duration": 15.46
+  },
+  {
+   "ayah": 10,
+   "file": "061_010.mp3",
+   "start": 158.915,
+   "end": 174.665,
+   "duration": 15.75
+  },
+  {
+   "ayah": 11,
+   "file": "061_011.mp3",
+   "start": 174.665,
+   "end": 194.815,
+   "duration": 20.15
+  },
+  {
+   "ayah": 12,
+   "file": "061_012.mp3",
+   "start": 194.815,
+   "end": 216.485,
+   "duration": 21.67
+  },
+  {
+   "ayah": 13,
+   "file": "061_013.mp3",
+   "start": 216.485,
+   "end": 231.35,
+   "duration": 14.865
+  },
+  {
+   "ayah": 14,
+   "file": "061_014.mp3",
+   "start": 231.35,
+   "end": 287.52,
+   "duration": 56.17
+  }
+ ],
+ "total_duration": 287.52,
+ "source_duration": 287.52,
+ "s0": 0.0,
+ "basmala_file": "061_000.mp3",
+ "tail_cut": {
+  "from": 287.22,
+  "to": 287.52,
+  "seconds": 0.3,
+  "kind": "extend",
+  "text": ""
+ }
+}
