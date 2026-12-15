@@ -49,7 +49,7 @@ def check(surah_dir, tol=0.05):
     problems = []
     # Every boundary the surah has must be in the report: a truncated report (a write
     # that dropped its last rows) let a round-trip verify 6 of 73 boundaries and pass.
-    expected = len(ay) - 1
+    expected = len(ay)   # one row per file: boundary 0 through the last end
     if len(rows) != expected:
         problems.append(("report.csv has %d rows, the surah has %d boundaries"
                          % (len(rows), expected),))
