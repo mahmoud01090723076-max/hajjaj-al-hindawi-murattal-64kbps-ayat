@@ -1,6 +1,6 @@
 boundary,time,status,level,tail,head,moved,note
 0,6.8,PASS,,0.22,0.62,,silence -12dB | silence -12dB
-1,43.03,REVIEW,-30.4,3.92,9.84,boundary_fix,"moved 10.3 s, over the 3 s cap: 43.030 -> 32.765, needs review"
+1,43.03,PASS_ACOUSTIC,-30.4,3.92,9.84,boundary_fix,"moved 10.3 s, over the 3 s cap: 43.030 -> 32.765, needs review | resolved by round_trip_check: PASS_ACOUSTIC (cut at -30.4 dB (at or below -30): the frame at the cut is silence, so the cut cannot spli)"
 2,92.96,PASS,-37.8,0.61,0.57,,
 3,168.49,PASS,-31.8,0.61,0.57,,
 4,207.39,PASS,-38.2,0.81,0.55,,
@@ -13,7 +13,7 @@ boundary,time,status,level,tail,head,moved,note
 11,446.38,PASS,-39.7,0.48,0.56,,
 12,509.77,PASS,-38.6,0.59,19.51,boundary_fix,
 13,547.700,PINNED,-51.4,0.57,0.19,pinned,"PINNED: the cut was at 548.963, inside 'الذين' (master word timings: ومن 547.82-548.34، الذين 548.34-549.32). Moved to 547.70, the deepest frame between 'المحسنين' and 'ومن' (-51.4 dB, silence 0.57 s tail / 0.19 s head)."
-14,578.617,REVIEW,-31.1,0.15,0.15,boundary_fix,"moved 3.2 s, over the 3 s cap: 578.617 -> 575.440, needs review"
+14,578.617,OK,-31.1,0.15,0.15,boundary_fix,"moved 3.2 s, over the 3 s cap: 578.617 -> 575.440, needs review | resolved by round_trip_check: OK (text matches)"
 15,608.37,PASS,-38.0,0.68,0.48,,
 16,627.6,PASS,-32.5,0.47,0.49,,
 17,668.98,MAWSUL,-26.9,0.15,0.15,mawsu_l,
@@ -96,7 +96,7 @@ boundary,time,status,level,tail,head,moved,note
 94,2760.42,PASS,-41.3,0.58,1.16,,
 95,2821.595,PASS,-33.2,0.765,0.475,,
 96,2843.03,PASS_TIGHT,-37.8,0.26,0.24,,
-97,2857.88,REVIEW,-39.0,1.29,16.57,boundary_fix,"moved 15.8 s, over the 3 s cap: 2857.880 -> 2873.630, needs review"
+97,2857.88,PASS_ACOUSTIC,-39.0,1.29,16.57,boundary_fix,"moved 15.8 s, over the 3 s cap: 2857.880 -> 2873.630, needs review | resolved by round_trip_check: PASS_ACOUSTIC (boundary in verified silence, text not matching)"
 98,2884.35,PASS,-38.8,0.62,1.47,boundary_fix,
 99,2896.425,PASS,-33.7,0.325,0.375,,
 100,2914.255,PASS,-47.0,0.775,1.185,,
