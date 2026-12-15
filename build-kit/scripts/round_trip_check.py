@@ -421,9 +421,16 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
                 # -30 dB the verdict comes from the two files themselves: the last word of
                 # file N must be the last word of ayah N and the first word of file N+1
                 # must be the first word of ayah N+1.
-                pw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b, "")), tail=True)
+                # boundary 0 is the basmala file against ayah 1: there is no file
+                # before it, so only the head of file b+1 can be checked
+                if b == 0:
+                    pw = None
+                    ok_prev = True
+                else:
+                    pw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b, "")),
+                                   tail=True)
+                    ok_prev = bool(pw) and present([pw], need_tail[-1])[0]
                 nw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b + 1, "")), tail=False)
-                ok_prev = bool(pw) and present([pw], need_tail[-1])[0]
                 ok_next = bool(nw) and present([nw], need_head[0])[0]
                 if ok_prev and ok_next:
                     result = "PASS_MAWSUL_VERIFIED"
