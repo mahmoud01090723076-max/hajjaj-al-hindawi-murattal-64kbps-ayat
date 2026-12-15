@@ -24,7 +24,7 @@ boundary,time,status,level,tail,head,moved,note
 22,277.47,PASS,-31.0,0.74,2.32,,
 23,295.36,MAWSUL,-12.9,0.15,0.15,madd_end,"mawsu_l: cut was inside 'سيا', moved after it"
 24,307.625,PASS_TIGHT,-27.6,0.255,0.045,,
-25,318.98,PASS_TIGHT,-27.0,0.27,0.03,,
+25,319.2,PINNED_LOW_SILENCE,-27.0,0.27,0.03,,"the 128k stream copy at ceil(end) caught the next onset (last 40 ms -17.9 dB vs -25.1 in 64k); measured silence 319.14-319.78 (-34.6 dB) after the word ends at 318.96, boundary moved into it so both versions end in silence"
 26,346.04,PASS,-31.9,1.03,1.77,,
 27,357.87,PASS,-38.0,0.66,2.5,,
 28,371.05,PASS,-37.1,0.96,0.28,,
