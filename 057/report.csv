@@ -1,6 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
 0,4.1,PASS,,0.12,0.66,,silence -12dB | silence -12dB
-0,4.1,PASS,,0.12,0.66,,silence -12dB | silence -12dB
 1,13.235,PASS,-34.0,0.545,0.435,,
 2,23.755,PASS,-35.6,0.465,0.435,,
 3,33.075,PASS_TIGHT,-38.9,0.245,0.055,,
