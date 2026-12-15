@@ -110,12 +110,14 @@ def main():
             d128 = encode(src, head, span, dst, args)
             total += d128
             worst = max(worst, abs(d128 - d64))
-            # A 128k file may never be shorter than its 64k counterpart, whatever the
-            # tolerance says: the copy must not drop audio the 64k file holds.
+            # A 128k file may never be shorter than its 64k counterpart: the copy must
+            # not drop audio the 64k file holds. On the long side a stream copy can only
+            # be a whole master frame longer, so three frames (floored head, ceiled tail,
+            # the extra frame) is the ceiling; past that the two files do not match.
             if d128 < d64 - 0.0005:
                 bad_dur.append((s, ay["file"], round(d64, 3), round(d128, 3), "shorter than 64k"))
-            elif abs(d128 - d64) > 0.055:
-                bad_dur.append((s, ay["file"], round(d64, 3), round(d128, 3)))
+            elif d128 - d64 > 3 * FRAME:
+                bad_dur.append((s, ay["file"], round(d64, 3), round(d128, 3), "longer than 3 frames"))
             h, t = edge_db(dst)
             if h > args.edge_db or t > args.edge_db:
                 bad_edge.append((s, ay["file"], round(h, 1), round(t, 1)))
@@ -125,7 +127,7 @@ def main():
               % (s, len(man["ayahs"]), total, span, total - span), flush=True)
 
     print("\nworst per-file delta vs 64k: %+.0f ms" % (worst * 1000))
-    print("duration failures (128k shorter than 64k, or |delta| > 55 ms): %d %s"
+    print("duration failures (128k shorter than 64k, or longer than 3 frames): %d %s"
           % (len(bad_dur), bad_dur[:10]))
     print("edge-silence failures (first/last 40 ms > %.0f dB): %d %s"
           % (args.edge_db, len(bad_edge), bad_edge[:20]))
