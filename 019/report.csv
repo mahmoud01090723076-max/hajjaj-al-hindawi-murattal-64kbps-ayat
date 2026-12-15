@@ -1,0 +1,100 @@
+boundary,time,status,level,tail,head,moved,note
+0,4.52,PASS,,0.1,0.48,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
+1,15.04,PASS_ACOUSTIC,-32.9,0.685,11.135,madd_end,the file before the cut was a fragment; cut moved to the end of the madd
+2,21.49,PASS_TIGHT,-26.6,0.26,0.04,,
+3,29.265,PASS,-35.3,0.955,0.245,,
+4,46.595,PASS,-32.0,0.585,0.495,,
+5,62.765,PASS,-27.8,0.535,0.505,,
+6,71.88,PASS_TIGHT,-30.1,0.63,0.37,,
+7,87.3,PASS,-34.6,1.07,0.29,,
+8,102.04,MAWSUL,-11.7,0.39,0.39,madd_end,"mawsu_l: cut was inside 'عتيا', moved after it"
+9,115.12,PASS_TIGHT,-32.5,0.23,0.07,,
+10,132.075,PASS,-34.2,0.985,0.435,,
+11,147.15,PASS,-34.8,0.96,1.64,,
+12,157.255,PASS,-37.8,0.925,0.295,,
+13,166.36,PASS,-39.2,0.75,0.27,,
+14,175.135,PASS,-31.2,0.925,0.215,,
+15,184.045,PASS,-37.2,0.975,0.325,,
+16,195.27,PASS,-34.3,0.66,0.44,,
+17,211.95,PASS,-32.8,0.82,0.48,,
+18,224.25,PASS,-32.4,0.52,0.46,,
+19,235.32,MAWSUL,-12.7,0.15,0.15,mawsu_l,
+20,248.22,PASS,-30.8,2.43,0.15,,
+21,269.785,PASS,-34.7,2.275,0.485,,
+22,277.47,PASS,-31.0,0.74,2.32,,
+23,295.36,MAWSUL,-12.9,0.15,0.15,madd_end,"mawsu_l: cut was inside 'سيا', moved after it"
+24,307.625,PASS_TIGHT,-27.6,0.255,0.045,,
+25,318.98,PASS_TIGHT,-27.0,0.27,0.03,,
+26,346.04,PASS,-31.9,1.03,1.77,,
+27,357.87,PASS,-38.0,0.66,2.5,,
+28,371.05,PASS,-37.1,0.96,0.28,,
+29,381.615,PASS,-33.0,0.685,0.435,,
+30,390.62,PASS_TIGHT,-31.1,0.23,0.07,,
+31,402.64,MAWSUL,-12.9,0.15,0.15,madd_end,"mawsu_l: cut was inside 'حيا', moved after it"
+32,412.835,PASS,-32.1,0.725,0.415,,
+33,422.065,PASS,-32.5,0.815,0.485,,
+34,430.91,PASS,-39.6,0.74,0.4,,
+35,452.7,PASS,-34.4,1.03,0.53,,
+36,464.765,PASS,-35.5,0.575,0.425,,
+37,477.31,PASS,-36.1,0.56,0.49,,
+38,489.33,PASS,-39.1,0.59,1.27,,
+39,501.905,PASS,-33.1,0.525,0.435,,
+40,511.83,PASS,-30.8,0.57,0.39,,
+41,523.775,PASS_ACOUSTIC,-32.3,2.365,0.095,madd_end,asr hole of 1.42s after the cut holds the rest of the ayah; cut moved after it
+42,538.49,MAWSUL,-32.9,0.49,9.65,boundary_fix,
+43,555.155,PASS,-33.3,0.795,1.165,,
+44,568.88,PASS,-31.7,0.88,1.0,,
+45,585.925,PASS,-37.7,0.765,0.275,,
+46,604.255,PASS,-32.8,0.535,0.405,,
+47,614.905,PASS_TIGHT,-30.6,0.245,0.055,,
+48,636.155,PASS,-33.6,0.655,0.465,,
+49,655.645,PASS,-30.9,0.525,0.495,,
+50,665.915,PASS,-30.3,0.555,0.505,,
+51,680.625,PASS,-38.0,0.725,0.855,,
+52,690.545,PASS,-38.1,0.945,0.275,,
+53,700.2,PASS,-36.7,0.74,0.3,,
+54,713.97,MAWSUL,-27.1,0.15,0.15,mawsu_l,
+55,726.08,PASS,-37.6,0.76,0.44,,
+56,737.405,PASS,-27.6,0.525,0.715,,
+57,744.565,PASS_ACOUSTIC,-29.9,0.525,3.755,madd_end,asr hole of 3.40s after the cut holds the rest of the ayah; cut moved after it
+58,788.68,PASS,-33.0,0.7,0.36,,
+59,802.55,PASS,-40.2,0.97,0.23,,
+60,819.415,PASS,-33.1,0.475,0.945,,
+61,834.755,PASS,-33.5,1.235,0.445,,
+62,848.09,MAWSUL,-12.6,0.15,0.15,madd_end,"mawsu_l: cut was inside 'وعشيه', moved after it"
+63,858.55,MAWSUL,-9.7,0.15,0.15,madd_end,"mawsu_l: cut was inside 'تقيي', moved after it"
+64,876.41,MAWSUL,-14.6,0.15,0.15,madd_end,"mawsu_l: cut was inside 'نسيا', moved after it"
+65,891.05,PASS,-31.1,0.69,0.51,,
+66,900.15,PINNED_LOW_SILENCE,-29.5,0.167,0.133,madd_end,cut at 900.325 sat inside awala (900.21-901.05); pinned in the gap after hiyya (ends 899.11) before awala
+67,911.685,PASS,-9.1,0.15,0.15,boundary_fix,
+68,926.125,PASS,-32.3,2.945,0.435,,
+69,939.325,PASS,-29.8,1.165,0.355,,
+70,947.61,MAWSUL,-11.8,0.15,0.15,madd_end,"mawsu_l: cut was inside 'صليه', moved after it"
+71,960.245,PASS,-35.0,3.065,0.425,,
+72,970.105,PASS,-31.8,0.735,0.465,,
+73,991.33,PASS,-32.8,0.62,0.48,,
+74,1001.795,PASS,-29.1,0.525,0.315,,
+75,1033.835,PASS,-28.8,7.985,0.275,,
+76,1051.675,PASS,-31.7,0.925,0.455,,
+77,1063.3,PINNED_LOW_SILENCE,-36.8,0.635,0.305,madd_end,cut at 1063.455 sat inside ittala (1063.38-1064.42); pinned in the gap after walada (ends 1062.74) before ittala
+78,1070.83,PASS,-33.5,0.5,0.46,,
+79,1079.69,PASS,-31.5,1.26,0.08,,
+80,1086.27,PASS,-30.6,0.34,0.44,,
+81,1095.485,PASS_TIGHT,-29.0,0.255,0.045,,
+82,1104.905,PASS,-34.1,0.147,0.153,boundary_fix,
+83,1117.05,PASS,-32.8,0.038,0.262,boundary_fix,
+84,1125.235,PASS,-37.1,1.845,0.355,,
+85,1132.04,PASS,-31.7,0.59,0.33,,
+86,1138.81,PASS,-28.7,2.34,0.42,,
+87,1148.34,PASS_TIGHT,-30.6,0.13,0.17,,
+88,1153.34,MAWSUL,-10.0,0.15,0.15,madd_end,"mawsu_l: cut was inside 'ولدي', moved after it"
+89,1157.48,MAWSUL,-8.4,0.15,0.15,madd_end,"mawsu_l: cut was inside 'ادا', moved after it"
+90,1170.23,PASS,-35.7,1.82,0.34,,
+91,1175.8,MAWSUL,-9.6,0.15,0.15,madd_end,"mawsu_l: cut was inside 'ولدي', moved after it"
+92,1183.365,PASS_TIGHT,-32.8,0.275,0.025,,
+93,1197.72,MAWSUL,-4.2,0.15,0.15,madd_end,"mawsu_l: cut was inside 'عبدا', moved after it"
+94,1201.51,MAWSUL,-13.8,0.65,0.65,mawsu_l,
+95,1209,PINNED_LOW_SILENCE,-29.5,0.145,0.155,madd_end,cut at 1210.325 sat inside alladhina (1209.87-1211.51) and had swallowed inna (1209.05-1209.87) into the previous file; pinned just before inna
+96,1220.115,PASS,-38.6,3.195,0.785,,
+97,1233.91,PASS_ACOUSTIC,-30.9,1.91,0.45,madd_end,asr hole of 1.18s after the cut holds the rest of the ayah; cut moved after it
+99,1247.27,TAIL_CUT,-26.3,0.06,,1246.930 -> 1247.270,extended 0.340s of tail
