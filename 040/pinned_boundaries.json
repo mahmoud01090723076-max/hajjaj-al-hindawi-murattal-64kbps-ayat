@@ -1,0 +1,10 @@
+{
+ "32": {
+  "time": 1256.175,
+  "reason": "mawsu_l: the cut sat inside 'التناد' and was moved after it; no point 6 dB quieter within 0.35 s (cut at -42.4 dB). Transcription either side: tail 'يوم التناد' = end of ayah 32, head 'يوم تولون مدبرين' = start of ayah 33."
+ },
+ "68": {
+  "time": 1256.175,
+  "reason": "asr hole of 1.06 s after the cut held the rest of ayah 68, so the cut was moved after the hole; no point 6 dB quieter within 0.35 s (cut at -42.6 dB). Transcription either side: tail 'فيكون' = end of ayah 68, head 'ألم تر إلى الذين يجادلون' = start of ayah 69."
+ }
+}
