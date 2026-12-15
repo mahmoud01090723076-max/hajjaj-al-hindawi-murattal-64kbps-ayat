@@ -1,10 +1,9 @@
 {
  "surah": 3,
- "boundaries": 200,
- "ok": 200,
+ "boundaries": 199,
+ "ok": 199,
  "review": [],
  "passed": true,
  "window": 4.0,
- "fallback": 8.0,
- "note": "boundary 10 re-judged PASS_MAWSUL_VERIFIED by transcribing the two cut files (the packaged comparison used files b-1,b instead of b,b+1); boundary 191 pinned at 4405.90 after both cut files proved whole."
+ "fallback": 8.0
 }

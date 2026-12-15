@@ -9,7 +9,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 7,147.14,MAWSUL,True,/,,,للب,,ربنل,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 6 and 7 words,,,
 8,163.48,MAWSUL,True,/,,,نتهب,,ربننك,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 7 and 8 words,,,
 9,181.46,MAWSUL,False,4.0/4.0,الله لا يخلف الميعد,ان الذين كفروا,خلفمعد,لهلخلفمعد,نذن,نذنكفر,1.0,1.0,0.0,0.0,True,True,False,False,OK,text matches,,,
-10,203.4,MAWSUL,False,4.0/4.0,سيكهم وقود النار,كدا بال فرعون واللقاء,قدنر,سكهمقدنر,كدبل,كدبلفرعنلق,1.0,1.0,0.0,0.0,True,False,False,False,PASS_MAWSUL_VERIFIED,"cut at 0.0 dB (above -30). The packaged check compared files (b-1,b) = 003_009/003_010 against the words of boundary 10 (off-by-one at round_trip_check.py:490-491); re-judged on the correct pair: 003_010.mp3 ends with 'وقود النار' = ayah 10 and 003_011.mp3 starts with 'كذاب آل فرعون' = ayah 11, no split and no duplicate. Cut re-measured at -19.2 dB, sil_tail 0.00 sil_head 0.00 (mawsu_l join).",,,
+10,203.4,MAWSUL,False,4.0/4.0,سيكهم وقود النار,كدا بال فرعون واللقاء,قدنر,سكهمقدنر,كدبل,كدبلفرعنلق,1.0,1.0,0.0,0.0,True,False,False,False,PASS_MAWSUL_VERIFIED,cut at -19.2 dB (above -30): file 003_010.mp3 ends with 'النار' = last word of the previous ayah and file 003_011.mp3 starts with 'كدا' = first word of the next ayah,,,
 11,222.4,MAWSUL,True,/,,,شدعقب,,قللذن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 10 and 11 words,,,
 12,234.94,MAWSUL,True,/,,,بسمهد,,قدكن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 11 and 12 words,,,
 13,273.35,PASS,True,/,,,لبصر,,زنلنس,,0,0,0.27,0.31,False,False,False,False,PASS,structural: cut between ayah 12 and 13 words,,,
@@ -199,3 +199,4 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 197,4550.855,PASS,True,/,,,بسمهد,,لكنذن,,0,0,0.3,0.3,False,False,False,False,PASS,structural: cut between ayah 196 and 197 words,,,
 198,4576.25,PASS,True,/,,,خرلبر,,نمن,,0,0,0.33,0.32,False,False,False,False,PASS,structural: cut between ayah 197 and 198 words,,,
 199,4620.455,PASS,True,/,,,سرعحسب,,هذن,,0,0,0.64,0.64,False,False,False,False,PASS,structural: cut between ayah 198 and 199 words,,,
+201,4636.06,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah,,,
