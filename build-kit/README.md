@@ -15,7 +15,7 @@ build-kit/
 ## قبل ما تبدأ
 
 1. الماستر لازم يكون موجود في مجلد واحد اسمه `src/`، وفيه `NNN.mp3` لكل سورة (٣ خانات، صفر بادئ).
-2. النص القرآني `uthmani.json` لازم يكون جانب `scripts/`.
+2. النص القرآني `reference/uthmani.json` (المذكور تحت في «الملفات المرجعية») وبيتمرّر بـ`--text`.
 3. `ffmpeg` و`ffprobe` على الـPATH، و`faster-whisper` (موديل `small`، `compute_type=int8`).
 
 ## الأوامر بالحرف
@@ -69,9 +69,11 @@ tail -f ../build/NNN/align.log
 ## الرفع
 
 - كل عامل يشتغل على **مجلدات سورته بس** داخل `NNN/`.
-- **ممنوع** أي عامل يلمس `README.md` الرئيسي في الجذر أو `build-kit/` أو `scripts/` بعد النسخة دي.
+- **ممنوع** أي عامل يلمس `README.md` الرئيسي في الجذر أو `build-kit/` بعد النسخة دي.
+- `scripts/` في الجذر مجلد تاريخي (README بس): الپایپلاين الوحيد المعتمد هو `build-kit/scripts`.
 - قبل أي push: `git pull --rebase origin main`، وبعدها push. مفيش force push.
-- الرفع بيتم بعد ما بوابة المدد تعدي بصفر أخطاء، وبعد نسخة 128k (stream copy من الماستر بـ`recut_bitrate.py --copy`، وكل ملف 128k لازم يكون ≥ مثيله 64k).
+- الرفع بيتم بعد ما بوابة المدد تعدي بصفر أخطاء، وبعد نسخة 128k (stream copy من الماستر بـ`recut_bitrate.py --copy`).
+  شرط كل ملف 128k: يغطي `[start, end]` بتاعه كامل، وبدايته مش متأخرة عن `start` بأكتر من 26 مللي، وميتجاوزش `end` بأكتر من إطار واحد (26 مللي).
 
 ## شكل مجلد البناء والمخرجات
 
@@ -79,7 +81,8 @@ tail -f ../build/NNN/align.log
 build/NNN/
   NNN_000.mp3 ... NNN_NNN.mp3   (ما عدا 001: مفيش 000، و009: مفيش 000)
   manifest.json                 بدايات ونهايات الآيات + المدد
-  report.csv                    حدود وحالة كل حد
+  report.csv                    حدود وحالة كل حد + صف TAIL_CUT لنهاية السورة
+                                (فعدد الصفوف = عدد الملفات، مش عدد الملفات − ١)
   roundtrip.csv / roundtrip.json نتيجة الـround-trip
   pinned_boundaries.json        (اختياري) حدود مثبتة يدويًا
 ```

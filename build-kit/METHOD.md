@@ -2,10 +2,11 @@
 
 ## المصدر (نهائي)
 
-**J** — عنصر أرشيف: `002_2jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj0408`
+**J** — عنصر أرشيف: `002_20200fffffffffffffffffff417_20200417`
 
-- 114 سورة، 128k VBR ستيريو 44.1kHz، 28.50 ساعة، 476 ملف (114 mp3 + صور وسبكتروجرام وميتاداتا).
-- الميتاداتا: `https://archive.org/metadata/002_2jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj0408`
+- 114 سورة، 128kbps CBR، 27.31 ساعة، 472 ملف (114 mp3 لكل سورة + afpk وصور وسبكتروجرام).
+  (المُعرِّف اللي كان مكتوب هنا قبل كده كان غلط وبيوصّل لنسخة تانية من الماستر — متستخدموش.)
+- الميتاداتا: `https://archive.org/metadata/002_20200fffffffffffffffffff417_20200417`
 - التنزيل: `https://archive.org/download/<العنصر>/NNN.mp3` (NNN = 001…114)
 
 ### التحقق الإلزامي قبل أي قص
@@ -24,7 +25,7 @@ J هو نفس ماستر نداء الإيمان بالحرف، لكن أنضف:
 | الواترمارك الصوتي | في معظم الملفات (~10–16s) | مفيش في أي ملف من العينة |
 | سورة النور | مقطوعة عند الآية 41 (1053s) | كاملة (1645s) |
 | عرض النطاق | 10.4kHz عند -40dB | 9.5–12.5kHz عند -40dB |
-| المدة الكلية | 28.79h | 28.50h (الفرق = الواترمارك) |
+| المدة الكلية | 28.79h | 27.31h (الفرق = الواترمارك) |
 
 نداء الإيمان وHigh Quality **مش مسارات بناء**. High Quality فيه النور كاملة بس بعرض نطاق 6.8kHz — أضيق من كل حاجة تانية، فمش مستخدم.
 
@@ -142,7 +143,7 @@ madd_pass بيرفع `PASS_ACOUSTIC` لما يحرّك حد لآخر فراغ ف
 أي مصدر مفيهوش إعلان نداء الإسلام — وممكن كمان يكون 078 فيه أقصر من 273.4 ثانية — لازم يتشغل بـ`--no-watermark`:
 
 ```
-python3 scripts/align_surah.py --surah 78 --audio <src> --text uthmani.json --out out/078 --no-watermark
+python3 build-kit/scripts/align_surah.py --surah 78 --audio <src> --text uthmani.json --out out/078 --no-watermark
 ```
 
 السلوك مع الفلاج: البحث عن القالب بيتخطى تمامًا، ونهاية التلاوة بتتحدد من آخر كلام في الملف، والمانيفست بيسجّل `watermark_found: false` و`watermark_score: 0.0`.
