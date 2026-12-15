@@ -107,7 +107,10 @@
   "md5": "773cc629054fc75ef31b0d60d87e23d8",
   "out_size": 44297170,
   "spliced": true,
-  "patch_manifest": "/tmp/q/src_full/018_patch.json"
+  "patch_manifest": "/tmp/q/src_full/018_patch.json",
+  "archive_md5": "a8271cddc90ee04a28d729b31860742b",
+  "archive_size": 28286241,
+  "note": "الملف المستخدم في البناء مسبوك: الأرشيف 018 من 0 إلى 1746.58 ث + مقطع المستخدم من 331.58 ث، فالمجموع 44,297,170 بايت (md5 773cc6…) وده اللي md5/src_size بيوصفوه. ملف الأرشيف الخام 018.mp3 هو 28,286,241 بايت (md5 a8271c…) ومسجل في archive_md5/archive_size."
  },
  "019": {
   "src_name": "019 - سورة مريم - حجاج الهنداوي.mp3",
