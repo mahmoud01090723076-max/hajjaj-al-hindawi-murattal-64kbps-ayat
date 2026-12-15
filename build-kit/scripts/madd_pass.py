@@ -554,7 +554,7 @@ def main():
     manifest["source_duration"] = round(ay[-1]["end"] - manifest.get("s0", ay[0]["start"]), 3)
     json.dump(manifest, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     with open(rep_path, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(fh, fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
         w.writeheader()
         w.writerows(rows)
 

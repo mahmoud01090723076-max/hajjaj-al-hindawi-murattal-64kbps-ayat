@@ -194,7 +194,7 @@ def main():
     json.dump(manifest, open(man_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if rows:
         with open(rep_path, "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+            w = csv.DictWriter(fh, fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
             w.writeheader()
             w.writerows(rows)
     print("surah %d: %d boundary(ies) moved, %d over the %.0f s cap left as REVIEW,"
