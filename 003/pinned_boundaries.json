@@ -2,5 +2,9 @@
  "191": {
   "time": 4405.9,
   "reason": "madd_end cut at 4405.37 sat at -29.7 dB in a short shallow silence; the deepest point of the same silence is 4405.90 at -35.6 dB, 0.2 s before the next word starts (4406.10) and 0.9 s after the madd word ends. Transcribing the two cut files at the old cut proved both edges whole (003_190 ends '...فقنا عذاب النار' = ayah 190, 003_191 starts 'ربنا انك من تدخل النار' = ayah 191); the REVIEW came from a whisper hallucination ('بناااا...') inside the master tail window, not from a split word."
+ },
+ "89": {
+  "time": 2060.85,
+  "reason": "cut at 2059.83 fell inside the word «الرحيم» (master: 2058.31-2060.11), so 003_089 ended with 'غفور وحي' and 003_090 began with the word's last letter. Energy on the master: the word ends at 2060.12, then silence 2060.13-2060.95 (deepest -42 dB at 2060.68-2060.93), next word starts 2060.96. Pinned at 2060.85, in the middle of that silence."
  }
 }

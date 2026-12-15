@@ -88,7 +88,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 86,2022.435,PASS,True,/,,,قمظلمن,,لكجزهم,,0,0,0.34,0.43,False,False,False,False,PASS,structural: cut between ayah 85 and 86 words,,,
 87,2038.705,PASS,True,/,,,لنسجمعن,,خلدنفه,,0,0,0.35,0.52,False,False,False,False,PASS,structural: cut between ayah 86 and 87 words,,,
 88,2047.76,MAWSUL,True,/,,,همنظرن,,لذن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 87 and 88 words,,,
-89,2059.83,MAWSUL,True,/,,,غفررحم,,نذن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 88 and 89 words,,,
+89,2060.85,PINNED,False,4.0/4.0,الله غفر الرحيم,ان الذين كفرو بعدين,غفررحم,لهغفررحم,نذن,نذنكفربعدن,1.0,1.0,0.71,0.12,True,True,False,False,OK,text matches,,,
 90,2080.355,PASS,True,/,,,همضلن,,نذن,,0,0,0.35,0.42,False,False,False,False,PASS,structural: cut between ayah 89 and 90 words,,,
 91,2107.45,PASS,True,/,,,مننصرن,,لنتنل,,0,0,0.34,0.48,False,False,False,False,PASS,structural: cut between ayah 90 and 91 words,,,
 92,2127.48,MAWSUL,True,/,,,بهعلم,,كلطعم,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 91 and 92 words,,,

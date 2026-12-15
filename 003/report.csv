@@ -88,7 +88,7 @@ boundary,time,status,level,tail,head,moved,note
 86,2022.435,PASS,-26.7,0.565,0.515,,
 87,2038.705,PASS,-29.5,0.495,0.525,,
 88,2047.76,MAWSUL,-21.2,0.15,0.15,mawsu_l,
-89,2059.83,MAWSUL,-12.6,0.15,0.15,boundary_fix,edges rebuilt from words.json
+89,2060.85,PINNED,-12.6,0.15,0.15,boundary_fix,"cut at 2059.83 fell inside the word «الرحيم» (master: 2058.31-2060.11), so 003_089 ended with 'غفور وحي' and 003_090 began with the word's last letter. Energy on the master: the word ends at 2060.12, then silence 2060.13-2060.95 (deepest -42 dB at 2060.68-2060.93), next word starts 2060.96. Pinned at 2060.85, in the middle of that silence."
 90,2080.355,PASS,-32.5,0.52,9.46,boundary_fix,
 91,2107.45,PASS,-29.3,0.46,0.52,,
 92,2127.48,MAWSUL,-16.0,0.15,0.15,mawsu_l,
