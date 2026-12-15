@@ -93,6 +93,17 @@ def _starts_between(spans, t, new_t, margin=0.03):
     return any(lo <= s <= hi for s, e, tk in spans)
 
 
+def _inside_span(spans, t, margin=0.03):
+    """True when the cut would land inside a word (not merely cross its onset).
+
+    _starts_between only sees a word that BEGINS between the old and the new cut. When
+    the ASR's own onset is late the cut can already be past it, and the hole branch
+    then walks to the last speech frame of what is really the next ayah's first word:
+    019/95 sat at 1210.325 inside «الذين». A cut strictly inside any span is refused.
+    """
+    return any(s + margin <= t < e for s, e, tk in spans)
+
+
 def pcm(path, t0, dur):
     raw = subprocess.run(["ffmpeg", "-v", "quiet", "-ss", f"{t0:.3f}", "-t", f"{dur:.3f}",
                           "-i", path, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
@@ -304,7 +315,8 @@ def main():
                     end_t = walk_end(spans, t, right_first0)
                     new_t = round(end_t + EDGE_PAD, 3) if end_t else None
                     if new_t and (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02) \
-                            and not _starts_between(spans, t, new_t):
+                            and not _starts_between(spans, t, new_t) \
+                            and not _inside_span(spans, new_t):
                         rec.update(decision="moved_after_gap", side="after", old_time=t, time=round(new_t, 3))
                         print("  boundary %d %.3f -> %.3f (walk to the end of the madd)"
                               % (k, t, new_t), flush=True)
@@ -337,7 +349,8 @@ def main():
                             last = int(len(sp) - sp[::-1].argmax())
                             new_t = round(prev_end + last * checks.FRAME_MS / 1000.0 + EDGE_PAD, 3)
                             if (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02) \
-                                    and not _starts_between(spans, t, new_t):
+                                    and not _starts_between(spans, t, new_t) \
+                            and not _inside_span(spans, new_t):
                                 rec.update(decision="moved_after_gap", side="after", old_time=t, time=round(new_t, 3))
                                 print("  boundary %d %.3f -> %.3f (after a %.2fs ASR hole)"
                                       % (k, t, new_t, hole), flush=True)
@@ -366,7 +379,8 @@ def main():
                     end_t = walk_end(spans, t, right_first0)
                     new_t = round(end_t + EDGE_PAD, 3) if end_t else None
                     if (ay[left]["start"] + 0.02) < new_t < (ay[right]["end"] - 0.02) \
-                            and not _starts_between(spans, t, new_t):
+                            and not _starts_between(spans, t, new_t) \
+                            and not _inside_span(spans, new_t):
                         rec.update(decision="moved_after_gap", side="after", old_time=t, time=round(new_t, 3))
                         print("  boundary %d %.3f -> %.3f (after a fragment file)"
                               % (k, t, new_t), flush=True)

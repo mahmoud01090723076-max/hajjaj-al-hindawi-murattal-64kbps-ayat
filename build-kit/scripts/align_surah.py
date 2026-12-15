@@ -26,6 +26,7 @@ import checks
 import watermark
 
 BOUNDARY_PAD = 0.15   # how far outside the two word spans a cut may look for silence
+ONSET_MARGIN = 0.03   # a cut must never land closer than this to the next word's onset
 DEFAULT_MODEL = "small"
 DEFAULT_COMPUTE = "int8"
 
@@ -176,9 +177,15 @@ def place_boundary(db, thr, lo, hi, edge_pad=0.06):
         hi = lo
     # whisper's word edges are approximate: allow a little room either side so a
     # real pause that sits just outside the two spans can still be found
+    # a cut may look past the next word's onset for silence, but it must never be
+    # PLACED past it: 038/5 sat at 51.245, inside «وانطلق» (51.16-52.56), and 026/53
+    # at 463.765 inside «هؤلاء» (463.28-468.02), because the widened window let the
+    # widest silent run win even when that run began inside the next ayah's first word.
+    onset = hi
     lo, hi = max(0.0, lo - BOUNDARY_PAD), hi + BOUNDARY_PAD
     i0 = max(0, int(lo * 1000.0 / checks.FRAME_MS))
     i1 = min(len(db), int(hi * 1000.0 / checks.FRAME_MS))
+    i_onset = min(i1, int((onset - ONSET_MARGIN) * 1000.0 / checks.FRAME_MS))
     best = None
     i = i0
     while i < i1:
@@ -186,8 +193,9 @@ def place_boundary(db, thr, lo, hi, edge_pad=0.06):
             j = i
             while j < i1 and db[j] < thr:
                 j += 1
-            if best is None or (j - i) > (best[1] - best[0]):
-                best = (i, j)
+            j2 = min(j, i_onset)          # usable part of the run, before the onset
+            if j2 - i >= 4 and (best is None or (j2 - i) > (best[1] - best[0])):
+                best = (i, j2)
             i = j
         else:
             i += 1
@@ -199,7 +207,8 @@ def place_boundary(db, thr, lo, hi, edge_pad=0.06):
                   "tail": round(t - lo, 3), "head": round(hi - t, 3),
                   "from_word_end": round(t - lo0, 3)}
         return round(t, 3), status, detail
-    t = round((lo + hi) / 2.0, 3)
+    t = round(min((lo + hi) / 2.0, onset - ONSET_MARGIN), 3)
+    t = max(t, lo0)
     detail = {"level": round(float(db[min(len(db) - 1, int(t * 1000.0 / checks.FRAME_MS))]), 1),
               "tail": round(t - lo, 3), "head": round(hi - t, 3),
               "from_word_end": round(t - lo0, 3), "moved": "mawsu_l",
