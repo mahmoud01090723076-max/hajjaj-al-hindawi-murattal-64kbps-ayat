@@ -1,0 +1,7 @@
+boundary,time,status,level,tail,head,moved,note
+0,4.28,PASS,,0.14,0.42,,silence -12dB | silence -12dB
+1,10.555,PASS,-42.3,0.565,0.375,,
+2,16.575,PASS,-33.9,0.645,0.415,,
+3,21.35,PASS,-43.8,0.42,0.42,,
+4,25.92,PASS_TIGHT,-36.3,0.25,0.05,,
+6,31.34,TAIL_CUT,-27.0,0.06,,31.200 -> 31.340,extended 0.140s of tail

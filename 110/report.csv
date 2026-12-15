@@ -1,0 +1,5 @@
+boundary,time,status,level,tail,head,moved,note
+0,4.33,PASS,,0.11,-0.11,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
+1,10.68,PASS,-39.8,0.11,0.19,,
+2,18.38,MAWSUL,-25.2,0.15,0.15,mawsu_l,
+4,27.86,TAIL_CUT,-27.1,0.06,,27.540 -> 27.860,extended 0.320s of tail

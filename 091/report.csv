@@ -1,0 +1,17 @@
+boundary,time,status,level,tail,head,moved,note
+0,3.99,PASS,,0.13,-0.13,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
+1,6.99,PASS_ACOUSTIC,-34.3,0.28,0.02,madd_end,asr hole of 1.58s after the cut holds the rest of the ayah; cut moved after it
+2,10.9,PINNED,-29.9,0.15,0.15,boundary_fix,
+3,15.045,PASS,-30.0,0.215,0.085,,
+4,18.95,PASS,-29.6,0.4,1.94,,
+5,24.255,PASS_TIGHT,-30.7,0.225,0.075,,
+6,27.805,PASS_TIGHT,-28.5,0.255,0.045,,
+7,32.7,PINNED,-9.5,0.15,0.15,boundary_fix,
+8,37.585,PASS_TIGHT,-30.1,0.235,0.065,,
+9,42.27,PASS_TIGHT,-28.7,0.24,0.06,,
+10,47.265,PASS,-30.9,2.495,0.205,,
+11,51.64,MAWSUL,-13.3,0.15,0.15,madd_end,"mawsu_l: cut was inside 'بطغواها', moved after it"
+12,55.06,MAWSUL,-10.5,0.15,0.15,mawsu_l,
+13,63.43,PASS,-37.5,0.66,0.3,,
+14,74.85,PINNED,-8.1,0.15,0.15,boundary_fix,
+16,78.23,TAIL_CUT,-27.1,0.06,,77.960 -> 78.230,extended 0.270s of tail

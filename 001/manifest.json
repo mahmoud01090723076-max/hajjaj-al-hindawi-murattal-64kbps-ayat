@@ -1,0 +1,71 @@
+{
+ "surah": 1,
+ "ayah_count": 7,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/tmp/q/src/001.mp3",
+ "end_of_recitation": 44.08,
+ "watermark_found": false,
+ "watermark_score": 0.0,
+ "ayahs": [
+  {
+   "ayah": 1,
+   "file": "001_001.mp3",
+   "start": 0.0,
+   "end": 9.69,
+   "duration": 9.69
+  },
+  {
+   "ayah": 2,
+   "file": "001_002.mp3",
+   "start": 9.69,
+   "end": 14.455,
+   "duration": 4.765
+  },
+  {
+   "ayah": 3,
+   "file": "001_003.mp3",
+   "start": 14.455,
+   "end": 17.975,
+   "duration": 3.52
+  },
+  {
+   "ayah": 4,
+   "file": "001_004.mp3",
+   "start": 17.975,
+   "end": 21.325,
+   "duration": 3.35
+  },
+  {
+   "ayah": 5,
+   "file": "001_005.mp3",
+   "start": 21.325,
+   "end": 26.16,
+   "duration": 4.835
+  },
+  {
+   "ayah": 6,
+   "file": "001_006.mp3",
+   "start": 26.16,
+   "end": 30.695,
+   "duration": 4.535
+  },
+  {
+   "ayah": 7,
+   "file": "001_007.mp3",
+   "start": 30.695,
+   "end": 44.08,
+   "duration": 13.385
+  }
+ ],
+ "total_duration": 44.08,
+ "source_duration": 44.08,
+ "tail_cut": {
+  "from": 43.22,
+  "to": 44.08,
+  "seconds": 0.86,
+  "kind": "extend",
+  "text": ""
+ }
+}

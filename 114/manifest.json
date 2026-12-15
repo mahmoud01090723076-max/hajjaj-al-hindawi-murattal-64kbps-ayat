@@ -1,0 +1,104 @@
+{
+ "surah": 114,
+ "ayah_count": 6,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/tmp/q/src/114.mp3",
+ "end_of_recitation": 33.03,
+ "watermark_found": false,
+ "watermark_score": 0.0,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "114_000.mp3",
+   "start": 0.0,
+   "end": 4.08,
+   "duration": 4.08,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "114_001.mp3",
+   "start": 4.08,
+   "end": 9.38,
+   "duration": 5.3
+  },
+  {
+   "ayah": 2,
+   "file": "114_002.mp3",
+   "start": 9.38,
+   "end": 12.805,
+   "duration": 3.425
+  },
+  {
+   "ayah": 3,
+   "file": "114_003.mp3",
+   "start": 12.805,
+   "end": 16.045,
+   "duration": 3.24
+  },
+  {
+   "ayah": 4,
+   "file": "114_004.mp3",
+   "start": 16.045,
+   "end": 22.075,
+   "duration": 6.03
+  },
+  {
+   "ayah": 5,
+   "file": "114_005.mp3",
+   "start": 22.075,
+   "end": 28.15,
+   "duration": 6.075
+  },
+  {
+   "ayah": 6,
+   "file": "114_006.mp3",
+   "start": 28.15,
+   "end": 33.03,
+   "duration": 4.88
+  }
+ ],
+ "total_duration": 33.03,
+ "source_duration": 33.03,
+ "loop_fix": {
+  "fixed": [
+   {
+    "from": 20.04,
+    "to": 32.96,
+    "gram": "الناس",
+    "count": 3,
+    "text": 2,
+    "dropped": 11,
+    "added": 9
+   }
+  ],
+  "stuck": [],
+  "skipped": [
+   {
+    "from": 6.4,
+    "to": 15.76,
+    "gram": "الناس",
+    "count": 3,
+    "text": 4
+   },
+   {
+    "from": 6.4,
+    "to": 15.76,
+    "gram": "الناس",
+    "count": 3,
+    "text": 4
+   }
+  ]
+ },
+ "s0": 0.0,
+ "basmala_file": "114_000.mp3",
+ "tail_cut": {
+  "from": 32.96,
+  "to": 33.03,
+  "seconds": 0.07,
+  "kind": "extend",
+  "text": ""
+ }
+}

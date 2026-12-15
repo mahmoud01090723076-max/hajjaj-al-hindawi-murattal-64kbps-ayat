@@ -1,0 +1,88 @@
+{
+ "surah": 94,
+ "ayah_count": 8,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/tmp/q/src/094.mp3",
+ "end_of_recitation": 36.13,
+ "watermark_found": false,
+ "watermark_score": 0.0,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "094_000.mp3",
+   "start": 0.0,
+   "end": 4.3,
+   "duration": 4.3,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "094_001.mp3",
+   "start": 4.3,
+   "end": 7.84,
+   "duration": 3.54
+  },
+  {
+   "ayah": 2,
+   "file": "094_002.mp3",
+   "start": 7.84,
+   "end": 12.0,
+   "duration": 4.16
+  },
+  {
+   "ayah": 3,
+   "file": "094_003.mp3",
+   "start": 12.0,
+   "end": 16.87,
+   "duration": 4.87
+  },
+  {
+   "ayah": 4,
+   "file": "094_004.mp3",
+   "start": 16.87,
+   "end": 20.395,
+   "duration": 3.525
+  },
+  {
+   "ayah": 5,
+   "file": "094_005.mp3",
+   "start": 20.395,
+   "end": 25.34,
+   "duration": 4.945
+  },
+  {
+   "ayah": 6,
+   "file": "094_006.mp3",
+   "start": 25.34,
+   "end": 28.87,
+   "duration": 3.53
+  },
+  {
+   "ayah": 7,
+   "file": "094_007.mp3",
+   "start": 28.87,
+   "end": 33.22,
+   "duration": 4.35
+  },
+  {
+   "ayah": 8,
+   "file": "094_008.mp3",
+   "start": 33.22,
+   "end": 36.13,
+   "duration": 2.91
+  }
+ ],
+ "total_duration": 36.13,
+ "source_duration": 36.13,
+ "s0": 0.0,
+ "basmala_file": "094_000.mp3",
+ "tail_cut": {
+  "from": 36.0,
+  "to": 36.13,
+  "seconds": 0.13,
+  "kind": "extend",
+  "text": ""
+ }
+}
