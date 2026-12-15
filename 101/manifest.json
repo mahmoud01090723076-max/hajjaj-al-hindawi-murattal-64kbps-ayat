@@ -1,0 +1,109 @@
+{
+ "surah": 101,
+ "ayah_count": 11,
+ "bitrate": "64k",
+ "channels": 1,
+ "sample_rate": 44100,
+ "source": "/tmp/q/src/101.mp3",
+ "end_of_recitation": 52.85,
+ "watermark_found": false,
+ "watermark_score": 0.0,
+ "ayahs": [
+  {
+   "ayah": 0,
+   "file": "101_000.mp3",
+   "start": 0.0,
+   "end": 3.94,
+   "duration": 3.94,
+   "content": "basmala"
+  },
+  {
+   "ayah": 1,
+   "file": "101_001.mp3",
+   "start": 3.94,
+   "end": 6.005,
+   "duration": 2.065
+  },
+  {
+   "ayah": 2,
+   "file": "101_002.mp3",
+   "start": 6.005,
+   "end": 8.42,
+   "duration": 2.415
+  },
+  {
+   "ayah": 3,
+   "file": "101_003.mp3",
+   "start": 8.42,
+   "end": 13.545,
+   "duration": 5.125
+  },
+  {
+   "ayah": 4,
+   "file": "101_004.mp3",
+   "start": 13.545,
+   "end": 20.5,
+   "duration": 6.955
+  },
+  {
+   "ayah": 5,
+   "file": "101_005.mp3",
+   "start": 20.5,
+   "end": 26.35,
+   "duration": 5.85
+  },
+  {
+   "ayah": 6,
+   "file": "101_006.mp3",
+   "start": 26.35,
+   "end": 32.075,
+   "duration": 5.725
+  },
+  {
+   "ayah": 7,
+   "file": "101_007.mp3",
+   "start": 32.075,
+   "end": 35.905,
+   "duration": 3.83
+  },
+  {
+   "ayah": 8,
+   "file": "101_008.mp3",
+   "start": 35.905,
+   "end": 41.02,
+   "duration": 5.115
+  },
+  {
+   "ayah": 9,
+   "file": "101_009.mp3",
+   "start": 41.02,
+   "end": 44.795,
+   "duration": 3.775
+  },
+  {
+   "ayah": 10,
+   "file": "101_010.mp3",
+   "start": 44.795,
+   "end": 49.94,
+   "duration": 5.145
+  },
+  {
+   "ayah": 11,
+   "file": "101_011.mp3",
+   "start": 49.94,
+   "end": 52.85,
+   "duration": 2.91
+  }
+ ],
+ "total_duration": 52.85,
+ "source_duration": 52.85,
+ "s0": 0.0,
+ "basmala_file": "101_000.mp3",
+ "tail_cut": {
+  "from": 52.78,
+  "to": 52.85,
+  "seconds": 0.07,
+  "kind": "extend",
+  "text": ""
+ }
+}
