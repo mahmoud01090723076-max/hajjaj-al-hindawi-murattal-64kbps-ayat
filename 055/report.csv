@@ -53,7 +53,7 @@ boundary,time,status,level,tail,head,moved,note
 51,374.45,SNAP,-19.2,0.15,0.15,madd_end,SNAP: moved +0.190 s from 374.260 to the deepest point (-25.2 dB -> -33.1 dB)
 52,381.34,PASS_TIGHT,-30.2,0.27,0.03,,
 53,389.485,PASS_TIGHT,-27.0,0.235,0.065,,
-54,402.85,PASS_TIGHT,-33.3,1.7,1.64,,
+54,404.740,PINNED,-34.0,0.17,0.34,pinned,"PINNED: the cut was at 402.85, inside 'الجنتين' (master word timings: وجنى 400.70-401.30، الجنتين 401.30-403.30، دان 403.30-404.36، فبأي 404.36-406.12). Moved to 404.74, the deepest frame between 'دان' and 'فبأي' (-34.0 dB, silence (0.17, 0.34)). Files re-cut and transcribed: 055_054 ends '...وجنى الجنتين دان', 055_055 starts 'فبأي آلاء ربكما تكذبان'."
 55,412.09,PASS_TIGHT,-27.8,0.26,0.04,,
 56,428.205,PASS,-36.3,2.015,0.385,,
 57,435.56,PASS,-33.1,0.55,1.53,,
