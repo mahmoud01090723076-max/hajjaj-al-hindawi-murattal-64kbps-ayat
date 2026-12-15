@@ -1,0 +1,10 @@
+boundary,time,status,level,tail,head,moved,note
+0,4.09,PASS,,0.13,-0.13,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge"
+1,7.305,PASS,-42.0,0.155,0.145,,
+2,10.70,PINNED_LOW_SILENCE,-34.8,0.138,0.162,,PINNED 10.70: ASR put the ayah-2/3 cut inside zurtum; ayah 2 = hatta zurtumu al-maqabir
+3,14.55,PINNED_LOW_SILENCE,-35.3,0.177,0.123,,PINNED 14.55 (measured pause 14.22-14.88): ends ayah 3 kalla sawfa ta lamun
+4,19.30,PINNED_LOW_SILENCE,-31.6,0.17,0.13,,PINNED 19.30 (measured pause 19.15-19.45): ends ayah 4 thumma kalla sawfa ta lamun
+5,24.08,PASS,-34.9,0.47,0.37,,
+6,27.875,PASS,-32.6,0.585,0.455,,
+7,34.445,PASS,-38.0,0.555,0.305,,
+9,42.47,TAIL_CUT,-27.9,0.06,,42.260 -> 42.470,extended 0.210s of tail
