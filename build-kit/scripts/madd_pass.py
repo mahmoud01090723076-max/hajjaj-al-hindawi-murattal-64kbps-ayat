@@ -261,6 +261,9 @@ def main():
     try:
         for r in todo:
             k = int(r["boundary"])
+            if k in pins:
+                # hand-chosen: never judged, never moved, never re-cut here
+                continue
             left, right = k - 1 + offset, k + offset
             if left < 0 or right >= len(ay):
                 continue
@@ -438,6 +441,8 @@ def main():
             continue
         snap_targets.append((int(r["boundary"]), round(float(r["time"]), 3)))
     for k, t0 in sorted(snap_targets):
+        if k in pins:
+            continue
         left, right = k - 1 + offset, k + offset
         if not (0 <= left < len(ay) and 0 <= right < len(ay)):
             continue

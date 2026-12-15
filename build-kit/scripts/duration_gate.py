@@ -82,7 +82,10 @@ def main():
     dirs = []
     for name in sorted(os.listdir(args.build)):
         d = os.path.join(args.build, name)
-        if not os.path.isdir(d) or name.startswith("_"):
+        if not os.path.isdir(d) or name.startswith("_") or name.startswith("."):
+            continue
+        if not os.path.exists(os.path.join(d, "manifest.json")):
+            # .git, build-kit, scripts: not surah folders, so not gate failures
             continue
         # only surah dirs (NNN): build-kit/, scripts/, .git/ are not surahs
         if not (len(name) == 3 and name.isdigit()):
