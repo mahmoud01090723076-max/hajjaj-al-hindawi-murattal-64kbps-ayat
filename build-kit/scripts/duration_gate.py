@@ -25,7 +25,7 @@ def duration(path):
         return -1.0
 
 
-def check(surah_dir):
+def check(surah_dir, tol=0.05):
     s = os.path.basename(surah_dir)
     rep = os.path.join(surah_dir, "report.csv")
     man = os.path.join(surah_dir, "manifest.json")
@@ -67,7 +67,7 @@ def check(surah_dir):
             continue
         got = duration(p)
         checked += 1
-        if abs(got - exp) > 0.05:
+        if abs(got - exp) > tol:
             problems.append((f, round(exp, 3), round(got, 3), round(got - exp, 3)))
     return s, checked, problems
 
@@ -84,13 +84,16 @@ def main():
         d = os.path.join(args.build, name)
         if not os.path.isdir(d) or name.startswith("_"):
             continue
+        # only surah dirs (NNN): build-kit/, scripts/, .git/ are not surahs
+        if not (len(name) == 3 and name.isdigit()):
+            continue
         if wanted and name not in wanted:
             continue
         dirs.append(d)
     bad_total = 0
     print("surah files bad")
     for d in dirs:
-        s, n, problems = check(d)
+        s, n, problems = check(d, args.tol)
         if n is None:
             print("%s - %s" % (s, problems))
             bad_total += 1
