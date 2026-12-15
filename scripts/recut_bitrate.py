@@ -46,6 +46,17 @@ def edge_db(path, ms=40):
     return float(db(a[:n])), float(db(a[-n:]))
 
 
+def encode(src, head, span, dst, args):
+    """Cut one file from the master and return its duration."""
+    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+           "-ss", "%.6f" % head, "-i", src, "-t", "%.6f" % span]
+    cmd += ["-map", "0:a", "-c", "copy"] if args.copy else \
+           ["-c:a", "libmp3lame", "-b:a", args.bitrate]
+    cmd.append(dst)
+    subprocess.run(cmd, check=True)
+    return duration(dst)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", required=True)
@@ -84,23 +95,20 @@ def main():
             dst = os.path.join(od, ay["file"])
             if args.copy:
                 head = int(start / FRAME) * FRAME
-                # One extra frame at the tail. The 64k file decodes to exactly the span
-                # (libmp3lame writes a gapless tag, so ffmpeg trims it back to the span),
-                # while a stream copy is quantised to the master's own frames and can lose
-                # its last frame, ending up shorter than the 64k file. The extra frame is
-                # the neighbouring ayah's own audio: silence at a normal boundary.
-                tail = -int(-end / FRAME) * FRAME + FRAME
+                tail = -int(-end / FRAME) * FRAME
                 span = tail - head
             else:
                 head, span = start, end - start
-            cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-                   "-ss", "%.6f" % head, "-i", src, "-t", "%.6f" % span]
-            cmd += ["-map", "0:a", "-c", "copy"] if args.copy else \
-                   ["-c:a", "libmp3lame", "-b:a", args.bitrate]
-            cmd.append(dst)
-            subprocess.run(cmd, check=True)
-            d128 = duration(dst)
             d64 = duration(os.path.join(d, ay["file"]))
+            d128 = encode(src, head, span, dst, args)
+            if args.copy and d128 < d64 - 0.0005:
+                # The 64k file decodes to exactly the span (libmp3lame writes a gapless
+                # tag, so ffmpeg trims the encoder padding back off), while a stream copy
+                # is quantised to the master's own frames and can lose its last frame and
+                # end up shorter than the 64k file. One more frame of the neighbouring
+                # ayah's own audio (silence at a normal boundary) puts it back above the
+                # 64k file, and only the files that need it pay for the extra frame.
+                d128 = encode(src, head, span + FRAME, dst, args)
             total += d128
             worst = max(worst, abs(d128 - d64))
             # A 128k file may never be shorter than its 64k counterpart, whatever the
