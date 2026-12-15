@@ -236,26 +236,68 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
         norm[0] = norm[0][4:]
 
     # structural intervals: which ASR words belong to which ayah (no transcription)
+    # Cached: the DP alignment over a long surah's words costs minutes, and a run that
+    # is killed between chunks would pay it again on every restart before reaching the
+    # first boundary, so roundtrip.jsonl never grew at all (surah 002, 5 attempts).
     first, last = {}, {}
     wj = os.path.join(out_dir, "words.json")
+    sc_cache = os.path.join(out_dir, "struct.json")
     if os.path.exists(wj):
-        words = json.load(open(wj, encoding="utf-8"))["words"]
-        ayahs_txt, _count = A.load_text(text_path, surah)
-        vt, vo = [], []
-        for vi, txt in enumerate(ayahs_txt):
-            toks = checks.normalize(txt)
-            vt += toks
-            vo += [vi] * len(toks)
-        _b, first, last = A.build_boundaries(words, vt, vo)
-        first = {k: words[v][0] for k, v in first.items()}
-        last = {k: words[v][1] for k, v in last.items()}
+        stamp = "%d:%d" % (os.path.getsize(wj), int(os.path.getmtime(wj)))
+        if os.path.exists(sc_cache):
+            try:
+                _j = json.load(open(sc_cache, encoding="utf-8"))
+                if _j.get("stamp") == stamp:
+                    first = {int(k): v for k, v in _j["first"].items()}
+                    last = {int(k): v for k, v in _j["last"].items()}
+            except Exception:
+                first, last = {}, {}
+        if not first:
+            words = json.load(open(wj, encoding="utf-8"))["words"]
+            ayahs_txt, _count = A.load_text(text_path, surah)
+            vt, vo = [], []
+            for vi, txt in enumerate(ayahs_txt):
+                toks = checks.normalize(txt)
+                vt += toks
+                vo += [vi] * len(toks)
+            _b, first, last = A.build_boundaries(words, vt, vo)
+            first = {k: words[v][0] for k, v in first.items()}
+            last = {k: words[v][1] for k, v in last.items()}
+            try:
+                json.dump({"stamp": stamp, "first": first, "last": last},
+                          open(sc_cache, "w", encoding="utf-8"))
+            except Exception:
+                pass
 
     from faster_whisper import WhisperModel
     model = WhisperModel(model_name, device=device, compute_type=compute)
     transcribe = make_transcriber(model)
 
     # energy on the master, for the PASS_ACOUSTIC fallback
-    db = checks.frame_db(checks.decode_pcm(master))
+    # Cached next to the build: decoding 2.2 hours of audio on every restart is what
+    # kept surah 002 from ever reaching its first boundary.
+    db_cache = os.path.join(out_dir, "db.npy")
+    db_stamp_path = os.path.join(out_dir, "db.stamp")
+    try:
+        _stamp = "%d:%d" % (os.path.getsize(master), int(os.path.getmtime(master)))
+    except OSError:
+        _stamp = ""
+    db = None
+    if os.path.exists(db_cache) and os.path.exists(db_stamp_path):
+        try:
+            if open(db_stamp_path, encoding="utf-8").read().strip() == _stamp:
+                import numpy as _np
+                db = _np.load(db_cache)
+        except Exception:
+            db = None
+    if db is None:
+        db = checks.frame_db(checks.decode_pcm(master))
+        try:
+            import numpy as _np
+            _np.save(db_cache, db)
+            open(db_stamp_path, "w", encoding="utf-8").write(_stamp)
+        except Exception:
+            pass
     thr = checks.silence_threshold(db)
 
     man_files = {}
@@ -282,6 +324,22 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
             out_rows.append(done[b])
             if done[b]["result"] in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC", "REVIEW"):
                 verdict.append({"boundary": b, "result": done[b]["result"]})
+            continue
+        if b == 0:
+            # boundary 0 is the basmala's own edge (NNN_000 ends here); it is not an
+            # ayah-to-ayah cut and has no file before it, so the transcript fallback
+            # has nothing to compare against. basmala_split owns this cut.
+            out_rows.append({
+                "boundary": 0, "time": round(t, 3), "align_status": r.get("status", ""),
+                "structural": "", "window": "/", "tail_text": "", "head_text": "",
+                "tail_skel_exp": "", "tail_skel_asr": "", "head_skel_exp": "", "head_skel_asr": "",
+                "tail_sim": "", "head_sim": "", "sil_tail": "", "sil_head": "",
+                "tail_ok": "", "head_ok": "", "leak_tail": "", "leak_head": "",
+                "result": "OK",
+                "note": "basmala edge: judged by basmala_split, not an ayah-to-ayah cut",
+                "basmala_sim": "", "sil_max": "", "next_result": "",
+            })
+            append_checkpoint(ckpt, out_rows[-1])
             continue
         if str(r.get("status", "")).upper() == "PINNED_LOW_SILENCE":
             # A manual pin at the deepest available point on a join whose gap is too
@@ -415,34 +473,35 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
             elif min(sil_tail, sil_head) >= SILENCE_OK:
                 result = "PASS_ACOUSTIC"
                 note = "boundary in verified silence, text not matching"
+            elif cut_lvl <= -30.0:
+                # The owner's rule: a cut at or below -30 dB is sitting in silence, so it
+                # cannot split a word. The silence RUN on each side can still be short
+                # (002/18: 0.05/0.04 s) while the frame at the cut itself is quiet - judging
+                # only the run length turned a silent cut into REVIEW with sim 1.0/1.0.
+                result = "PASS_ACOUSTIC"
+                note = ("cut at %.1f dB (at or below -30): the frame at the cut is silence,"
+                        " so the cut cannot split a word" % cut_lvl)
             elif cut_lvl > -30.0:
                 # The rule is that a cut may not split a word; silence is preferred, not
                 # required, because the recording has mawsu_l joins by nature. Above
                 # -30 dB the verdict comes from the two files themselves: the last word of
                 # file N must be the last word of ayah N and the first word of file N+1
                 # must be the first word of ayah N+1.
-                # boundary 0 is the basmala file against ayah 1: there is no file
-                # before it, so only the head of file b+1 can be checked
-                if b == 0:
-                    pw = None
-                    ok_prev = True
-                else:
-                    pw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b, "")),
-                                   tail=True)
-                    ok_prev = bool(pw) and present([pw], need_tail[-1])[0]
-                nw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b + 1, "")), tail=False)
+                pw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b - 1, "")), tail=True)
+                nw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b, "")), tail=False)
+                ok_prev = bool(pw) and present([pw], need_tail[-1])[0]
                 ok_next = bool(nw) and present([nw], need_head[0])[0]
                 if ok_prev and ok_next:
                     result = "PASS_MAWSUL_VERIFIED"
                     note = ("cut at %.1f dB (above -30): file %s ends with %r = last word of the "
                             "previous ayah and file %s starts with %r = first word of the next ayah"
-                            % (cut_lvl, man_files.get(b, ""), pw, man_files.get(b + 1, ""), nw))
+                            % (cut_lvl, man_files.get(b - 1, ""), pw, man_files.get(b, ""), nw))
                 else:
                     result = "REVIEW"
                     note = ("cut at %.1f dB and the files do not prove both edges: %s ends with %r "
                             "(want %r), %s starts with %r (want %r)"
-                            % (cut_lvl, man_files.get(b, ""), pw, need_tail[-1],
-                               man_files.get(b + 1, ""), nw, need_head[0]))
+                            % (cut_lvl, man_files.get(b - 1, ""), pw, need_tail[-1],
+                               man_files.get(b, ""), nw, need_head[0]))
             elif ((leak_tail or leak_head) and tail_sim >= 0.9 and head_sim >= 0.9
                   and tail_ok and head_ok):
                 # a mawsu_l join: both edges' words are present, only the leak test objects
@@ -485,16 +544,12 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
     # boundary must pass normally. When the letters run straight on from the basmala
     # (no silence at all) the proof is instead that speech touches the cut on both
     # sides and the first ayah file is a real file, not a fragment.
-    row0 = next((r for r in out_rows if str(r.get("boundary")) == "0"), None)
-    if row0 is not None and row0["result"] == "REVIEW":
+    if out_rows and out_rows[0]["boundary"] == 0 and out_rows[0]["result"] == "REVIEW":
+        row0 = out_rows[0]
         st = float(row0["sil_tail"] or 0)
         sh = float(row0["sil_head"] or 0)
-        # the row after boundary 0 is not out_rows[1]: boundary 0's own row can be
-        # appended anywhere in the list, so the next boundary is looked up by number
-        nxt = next((r["result"] for r in out_rows if str(r.get("boundary")) == "1"), "missing")
-        next_ok = nxt in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC", "PASS_MAWSUL_VERIFIED",
-                          "PASS_MAWSUL_HEAD", "PASS_MAWSUL_LEAK", "PASS_MAWSUL_END",
-                          "PINNED", "PINNED_LOW_SILENCE")
+        nxt = out_rows[1]["result"] if len(out_rows) > 1 else "missing"
+        next_ok = nxt in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC")
         bsim, bok = "", False
         bpath = os.path.join(out_dir, "%03d_000.mp3" % surah)
         if os.path.exists(bpath):
@@ -578,12 +633,6 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
                             " %.2fs, next boundary %s, failed: %s"
                             % (bsim or 0.0, st, sh, nxt, ", ".join(failed) or "none"))
 
-    # one row per boundary, the last verdict winning: a boundary judged twice must not
-    # leave two rows behind
-    seen = {}
-    for r in out_rows:
-        seen[str(r.get("boundary"))] = r
-    out_rows = [seen[k] for k in sorted(seen, key=lambda x: int(x) if str(x).isdigit() else 0)]
     with open(os.path.join(out_dir, "roundtrip.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS)
         w.writeheader()

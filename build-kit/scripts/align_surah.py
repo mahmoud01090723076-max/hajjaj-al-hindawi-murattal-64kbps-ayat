@@ -93,6 +93,20 @@ def similar(a, b, threshold=0.70):
 def dp_align(verse_tokens, asr_tokens, match=2.0, mismatch=-0.7, gap=-1.0):
     """Needleman-Wunsch. Returns {verse_token_index: asr_token_index} for matches."""
     n, m = len(verse_tokens), len(asr_tokens)
+    # similar() dominates: it is called n*m times (surah 002: 43 million pairs) and each
+    # call runs a SequenceMatcher. Arabic tokens repeat heavily, so memoising the pairs
+    # keeps the algorithm identical while making a long surah's alignment finish inside
+    # one run window instead of never.
+    _sim_cache = {}
+
+    def _sim(a, b):
+        k = (a, b)
+        v = _sim_cache.get(k)
+        if v is None:
+            v = similar(a, b)
+            _sim_cache[k] = v
+        return v
+
     score = np.zeros((n + 1, m + 1))
     back = np.zeros((n + 1, m + 1), dtype=np.int8)
     score[:, 0] = np.arange(n + 1) * gap
@@ -103,7 +117,7 @@ def dp_align(verse_tokens, asr_tokens, match=2.0, mismatch=-0.7, gap=-1.0):
         a = verse_tokens[i - 1]
         row, prev = score[i], score[i - 1]
         for j in range(1, m + 1):
-            s = match if similar(a, asr_tokens[j - 1]) else mismatch
+            s = match if _sim(a, asr_tokens[j - 1]) else mismatch
             x, y, z = prev[j - 1] + s, prev[j] + gap, row[j - 1] + gap
             if x >= y and x >= z:
                 row[j], back[i, j] = x, 0
