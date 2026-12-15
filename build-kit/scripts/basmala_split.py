@@ -262,6 +262,13 @@ def main():
     if has_000 and not args.force:
         print("surah %d: ayah 0 already in manifest, nothing to do (use --force to redo)" % args.surah)
         return
+    if has_000:
+        # --force on a folder that already holds NNN_000: drop the old row and rebuild it
+        # from scratch. Inserting it again put a second ayah 0 in the manifest (40 rows
+        # for a 39-file surah) and re-cut NNN_000 from the wrong slice, because ay[0] was
+        # the basmala row and the code read it as ayah 1.
+        ay.pop(0)
+        has_000 = False
 
     dur1 = ay[0]["end"]
     win = min(dur1 + 3.0, 60.0)

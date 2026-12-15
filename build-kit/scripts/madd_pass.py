@@ -201,8 +201,8 @@ def main():
             new_t = round(float(d.get("time")), 3)
         except (TypeError, ValueError):
             continue
-        if k in pins:
-            # a hand-chosen boundary is immune: madd.jsonl may hold an older decision
+        if (offset and k == 0) or k in pins:
+            # boundary 0 belongs to basmala_split; a hand-chosen boundary is immune: madd.jsonl may hold an older decision
             # from before the pin was written, and re-cutting from it would silently
             # undo the pin on every re-run
             continue
@@ -261,6 +261,10 @@ def main():
     try:
         for r in todo:
             k = int(r["boundary"])
+            if offset and k == 0:
+                # boundary 0 is the basmala's own edge, set by basmala_split: moving it
+                # here only produces a SNAP_NONE on a cut that was already in silence
+                continue
             if k in pins:
                 # hand-chosen: never judged, never moved, never re-cut here
                 continue
@@ -441,7 +445,7 @@ def main():
             continue
         snap_targets.append((int(r["boundary"]), round(float(r["time"]), 3)))
     for k, t0 in sorted(snap_targets):
-        if k in pins:
+        if (offset and k == 0) or k in pins:
             continue
         left, right = k - 1 + offset, k + offset
         if not (0 <= left < len(ay) and 0 <= right < len(ay)):
