@@ -18,7 +18,10 @@ NNN/NNN_001.mp3   الآية الأولى
 009/009_001.mp3   مفيش 009_000 ومفيش استعاذة
 ```
 
-كل مجلد سورة فيه كمان `manifest.json` و`report.csv` (حدود الآيات وحالة كل حد).
+كل مجلد سورة فيه كمان:
+- `manifest.json` — بدايات ونهايات الآيات ومددها.
+- `report.csv` — حدود الآيات وحالة كل حد (`PASS` · `PASS_TIGHT` · `MAWSUL` · `PASS_ACOUSTIC` · `PASS_MAWSUL_LEAK` · `PASS_MAWSUL_VERIFIED` · `PINNED_LOW_SILENCE`).
+- `roundtrip.json` و`roundtrip.csv` — نتيجة بوابة الـround-trip: كل حد اتقاس على الماستر واتأكد إن الكلمة اللي قبله واللي بعده سليمة. الملفان دول هما دليل الجودة داخل المستودع، ومحتواهم لازم يكون صفر `REVIEW`.
 
 ## البوابات
 

@@ -1,0 +1,7 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
+1,9.69,PASS,True,/,,,رحمنرحم,,حمدله,,0,0,0.43,0.42,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words,,,
+2,14.455,PASS,True,/,,,ربعلمن,,رحمنرحم,,0,0,0.22,0.35,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words,,,
+3,17.975,PASS,True,/,,,رحمنرحم,,ملكم,,0,0,0.23,0.23,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words,,,
+4,21.325,PASS,True,/,,,مدن,,كنعبد,,0,0,0.31,0.35,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words,,,
+5,26.16,PASS_TIGHT,True,/,,,كنستعن,,هدنصرط,,0,0,0.05,0.21,False,False,False,False,MAWSUL,structural: cut between ayah 4 and 5 words,,,
+6,30.695,PASS_TIGHT,True,/,,,صرطمستقم,,صرطذن,,0,0,0.06,0.67,False,False,False,False,MAWSUL,structural: cut between ayah 5 and 6 words,,,

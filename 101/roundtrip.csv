@@ -1,0 +1,12 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
+0,3.94,PASS,False,3.94/4.0,بسم الله الرحمن الرحيم,القارعه مالقارعه,رحمنرحم,بسملهرحمنرحم,قرعه,قرعهملقرعه,1.0,1.0,0.09,0.54,True,True,False,False,OK,text matches,,,
+1,6.005,PASS_TIGHT,True,/,,,قرعه,,مقرعه,,0,0,0.03,0.03,False,False,False,False,MAWSUL,structural: cut between ayah 0 and 1 words,,,
+2,8.42,PASS,True,/,,,مقرعه,,مدرك,,0,0,0.19,0.22,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words,,,
+3,13.545,PASS,True,/,,,مقرعه,,مكن,,0,0,0.11,0.55,False,False,False,False,MAWSUL,structural: cut between ayah 2 and 3 words,,,
+4,20.5,PASS,True,/,,,كلفرشمبث,,تكنجبل,,0,0,0.31,0.3,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words,,,
+5,26.35,PASS,True,/,,,كلعهنمنفش,,فممن,,0,0,0.16,0.59,False,False,False,False,PASS,structural: cut between ayah 4 and 5 words,,,
+6,32.075,PASS_TIGHT,True,/,,,ثقلتمزنه,,فهف,,0,0,0.08,0.51,False,False,False,False,MAWSUL,structural: cut between ayah 5 and 6 words,,,
+7,35.905,PASS,True,/,,,عشهرضه,,ممن,,0,0,0.13,0.43,False,False,False,False,MAWSUL,structural: cut between ayah 6 and 7 words,,,
+8,41.02,PASS,True,/,,,خفتمزنه,,فمهه,,0,0,0.25,0.39,False,False,False,False,PASS,structural: cut between ayah 7 and 8 words,,,
+9,44.795,PASS,True,/,,,فمهه,,مدرك,,0,0,0.18,0.36,False,False,False,False,PASS,structural: cut between ayah 8 and 9 words,,,
+10,49.94,MAWSUL,True,/,,,مه,,نرحمه,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 9 and 10 words,,,

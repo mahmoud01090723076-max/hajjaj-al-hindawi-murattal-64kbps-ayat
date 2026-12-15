@@ -1,0 +1,18 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
+0,4.16,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,و السماء و الطاقه,رحمنرحم,بسملهرحمنرحم,لسملطرق,سمطقه,1.0,0.667,0.09,0.47,True,False,False,False,PASS_MAWSUL_HEAD,"boundary 0 judged on audio: basmala 1.00, silence left 0.09s right 0.47s, next boundary PASS",1.0,0.47,PASS
+1,9.1,PASS,True,/,,,لسملطرق,,مدرك,,0,0,0.21,0.2,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words,,,
+2,14.745,PASS,True,/,,,مطرق,,نجمثقب,,0,0,0.21,0.21,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words,,,
+3,18.005,PASS,True,/,,,نجمثقب,,نكل,,0,0,0.28,0.28,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words,,,
+4,24.72,PASS_TIGHT,True,/,,,علهحفظ,,فلنظرنسن,,0,0,0.08,0.59,False,False,False,False,MAWSUL,structural: cut between ayah 3 and 4 words,,,
+5,30.28,MAWSUL,True,/,,,مخلق,,خلقمن,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 4 and 5 words,,,
+6,38.015,PASS_TIGHT,True,/,,,مدفق,,خرجمن,,0,0,0.04,0.52,False,False,False,False,MAWSUL,structural: cut between ayah 5 and 6 words,,,
+7,45.505,PASS_TIGHT,True,/,,,صلبلترب,,نهعل,,0,0,0.03,0.5,False,False,False,False,MAWSUL,structural: cut between ayah 6 and 7 words,,,
+8,50.9,PASS,True,/,,,رجعهلقدر,,متبل,,0,0,0.39,0.17,False,False,False,False,PASS,structural: cut between ayah 7 and 8 words,,,
+9,55.695,PASS,True,/,,,تبلسر,,فمله,,0,0,0.11,0.53,False,False,False,False,MAWSUL,structural: cut between ayah 8 and 9 words,,,
+10,61.995,PASS,True,/,,,لنصر,,لسمذت,,0,0,0.29,0.29,False,False,False,False,PASS,structural: cut between ayah 9 and 10 words,,,
+11,66.34,PASS,True,/,,,ذترجع,,لرضذت,,0,0,0.12,0.51,False,False,False,False,MAWSUL,structural: cut between ayah 10 and 11 words,,,
+12,70.055,PASS,True,/,,,ذتصدع,,نهلقل,,0,0,0.26,0.15,False,False,False,False,PASS,structural: cut between ayah 11 and 12 words,,,
+13,74.91,PASS,True,/,,,لقلفصل,,مه,,0,0,0.41,0.13,False,False,False,False,MAWSUL,structural: cut between ayah 12 and 13 words,,,
+14,77.51,PASS_TIGHT,True,/,,,هبلهزل,,نهمكدن,,0,0,0.05,0.63,False,False,False,False,MAWSUL,structural: cut between ayah 13 and 14 words,,,
+15,81.78,MAWSUL,True,/,,,كدنكد,,كدكد,,0,0,0.0,0.0,False,False,False,False,MAWSUL,structural: cut between ayah 14 and 15 words,,,
+16,84.68,PINNED,False,4.0/4.0,و اكيد كيذا,فمهل الكافرين امهل,كدكد,كدكذ,فمهلكفرن,فمهلكفرنمهل,1.0,1.0,0.02,0.12,True,True,False,False,OK,text matches,,,

@@ -1,0 +1,7 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
+0,4.08,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,قل اعوذ بربنا,رحمنرحم,بسملهرحمنرحم,قلعذ,قلعذبربن,1.0,1.0,0.08,0.57,True,True,False,False,OK,text matches,,,
+1,9.38,PASS,True,/,,,بربنس,,ملكنس,,0,0,0.24,0.23,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words,,,
+2,12.805,PASS,True,/,,,ملكنس,,لهنس,,0,0,0.2,0.2,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words,,,
+3,16.045,PASS,True,/,,,لهنس,,منشر,,0,0,0.17,0.17,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words,,,
+4,22.075,PASS,True,/,,,سخنس,,ذس,,0,0,0.55,0.2,False,False,False,False,PASS,structural: cut between ayah 3 and 4 words,,,
+5,28.15,PASS,True,/,,,صدرنس,,منجنه,,0,0,0.35,0.14,False,False,False,False,MAWSUL,structural: cut between ayah 4 and 5 words,,,

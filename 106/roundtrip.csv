@@ -1,0 +1,5 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
+0,4.73,PASS,False,4.0/4.0,الاه الرحمن الرحيم,ليله في قرش,رحمنرحم,هرحمنرحم,لفقرش,لهفقرش,1.0,1.0,0.08,0.5,True,False,False,False,PASS_MAWSUL_HEAD,"boundary 0 judged on audio: basmala 1.00, silence left 0.08s right 0.50s, next boundary PASS",1.0,0.5,PASS
+1,8.68,PASS,True,/,,,لفقرش,,فهمرحله,,0,0,0.33,0.32,False,False,False,False,PASS,structural: cut between ayah 0 and 1 words,,,
+2,16.875,PASS,True,/,,,شتلصف,,فلعبدرب,,0,0,0.28,0.52,False,False,False,False,PASS,structural: cut between ayah 1 and 2 words,,,
+3,22.38,PASS,True,/,,,هذبت,,ذطعمهم,,0,0,0.47,0.33,False,False,False,False,PASS,structural: cut between ayah 2 and 3 words,,,

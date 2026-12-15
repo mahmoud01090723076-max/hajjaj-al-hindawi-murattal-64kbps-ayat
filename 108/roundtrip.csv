@@ -1,0 +1,4 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
+0,4.32,PASS,False,4.0/4.0,بسم الله الرحمن الرحيم,انه اعط,رحمنرحم,بسملهرحمنرحم,نعطنك,نهعط,1.0,0.5,0.09,0.49,True,False,False,False,PASS_MAWSUL_HEAD,"boundary 0 judged on audio: basmala 1.00, silence left 0.09s right 0.49s, next boundary PASS_ACOUSTIC",1.0,0.49,PASS_ACOUSTIC
+1,11.04,MAWSUL,False,2.5/4.0,وينا كالكاثر,فصلني ربك وانحر ان,عطنككثر,نكلكثر,فصللربك,فصلنربكنحرن,1.0,1.0,0.18,0.17,False,True,False,False,PASS_ACOUSTIC,madd_end: text not matching but the cut sits in verified silence,,,
+2,14.305,PASS,True,/,,,لربكنحر,,نشنك,,0,0,0.24,0.12,False,False,False,False,MAWSUL,structural: cut between ayah 1 and 2 words,,,
