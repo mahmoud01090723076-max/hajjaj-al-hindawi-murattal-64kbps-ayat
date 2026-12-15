@@ -84,7 +84,12 @@ def main():
             dst = os.path.join(od, ay["file"])
             if args.copy:
                 head = int(start / FRAME) * FRAME
-                tail = -int(-end / FRAME) * FRAME
+                # One extra frame at the tail. The 64k file decodes to exactly the span
+                # (libmp3lame writes a gapless tag, so ffmpeg trims it back to the span),
+                # while a stream copy is quantised to the master's own frames and can lose
+                # its last frame, ending up shorter than the 64k file. The extra frame is
+                # the neighbouring ayah's own audio: silence at a normal boundary.
+                tail = -int(-end / FRAME) * FRAME + FRAME
                 span = tail - head
             else:
                 head, span = start, end - start
@@ -98,7 +103,11 @@ def main():
             d64 = duration(os.path.join(d, ay["file"]))
             total += d128
             worst = max(worst, abs(d128 - d64))
-            if abs(d128 - d64) > 0.055:
+            # A 128k file may never be shorter than its 64k counterpart, whatever the
+            # tolerance says: the copy must not drop audio the 64k file holds.
+            if d128 < d64 - 0.0005:
+                bad_dur.append((s, ay["file"], round(d64, 3), round(d128, 3), "shorter than 64k"))
+            elif abs(d128 - d64) > 0.055:
                 bad_dur.append((s, ay["file"], round(d64, 3), round(d128, 3)))
             h, t = edge_db(dst)
             if h > args.edge_db or t > args.edge_db:
@@ -109,7 +118,8 @@ def main():
               % (s, len(man["ayahs"]), total, span, total - span), flush=True)
 
     print("\nworst per-file delta vs 64k: %+.0f ms" % (worst * 1000))
-    print("duration failures (>40 ms): %d %s" % (len(bad_dur), bad_dur[:10]))
+    print("duration failures (128k shorter than 64k, or |delta| > 55 ms): %d %s"
+          % (len(bad_dur), bad_dur[:10]))
     print("edge-silence failures (first/last 40 ms > %.0f dB): %d %s"
           % (args.edge_db, len(bad_edge), bad_edge[:20]))
     over = [x for x in sums if abs(x[3]) > 0.05]
