@@ -94,21 +94,20 @@ def main():
             start, end = float(ay["start"]), float(ay["end"])
             dst = os.path.join(od, ay["file"])
             if args.copy:
+                # One explicit formula, applied once, never a second pass: the start is
+                # floored to a whole master frame and the end is ceiled to one and then
+                # extended by a whole frame. A stream copy can only cut on the master's
+                # own 26.122 ms frames and the 64k file is gapless-trimmed to the exact
+                # span, so this is what keeps the 128k file from ever being shorter than
+                # its 64k twin (the extra frame is the neighbouring ayah's own audio:
+                # silence at a normal boundary).
                 head = int(start / FRAME) * FRAME
-                tail = -int(-end / FRAME) * FRAME
+                tail = -int(-end / FRAME) * FRAME + FRAME
                 span = tail - head
             else:
                 head, span = start, end - start
             d64 = duration(os.path.join(d, ay["file"]))
             d128 = encode(src, head, span, dst, args)
-            if args.copy and d128 < d64 - 0.0005:
-                # The 64k file decodes to exactly the span (libmp3lame writes a gapless
-                # tag, so ffmpeg trims the encoder padding back off), while a stream copy
-                # is quantised to the master's own frames and can lose its last frame and
-                # end up shorter than the 64k file. One more frame of the neighbouring
-                # ayah's own audio (silence at a normal boundary) puts it back above the
-                # 64k file, and only the files that need it pay for the extra frame.
-                d128 = encode(src, head, span + FRAME, dst, args)
             total += d128
             worst = max(worst, abs(d128 - d64))
             # A 128k file may never be shorter than its 64k counterpart, whatever the
