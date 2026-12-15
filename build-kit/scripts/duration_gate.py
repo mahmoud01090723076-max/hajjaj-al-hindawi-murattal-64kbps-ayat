@@ -41,18 +41,18 @@ def check(surah_dir, tol=0.05):
     rows.sort()
     if not rows:
         return s, None, [("no boundary rows",)]
-    # Every boundary the surah has must be in the report: a truncated report (a write
-    # that dropped its last rows) let a round-trip verify 6 of 73 boundaries and pass.
-    expected = len(ay) - 1 if "ayahs" in manifest else None
-    if expected is not None and len(rows) != expected:
-        problems.append(("report.csv has %d rows, the surah has %d boundaries"
-                         % (len(rows), expected),))
     rep_times = sorted(t for _, t in rows)
     manifest = json.load(open(man, encoding="utf-8"))
     ay = manifest["ayahs"]
     # the manifest's own internal boundaries must be the report.csv times
     man_edges = sorted([float(a["start"]) for a in ay[1:]] + [float(a["end"]) for a in ay[:-1]])
     problems = []
+    # Every boundary the surah has must be in the report: a truncated report (a write
+    # that dropped its last rows) let a round-trip verify 6 of 73 boundaries and pass.
+    expected = len(ay) - 1
+    if len(rows) != expected:
+        problems.append(("report.csv has %d rows, the surah has %d boundaries"
+                         % (len(rows), expected),))
     last_end = float(ay[-1]["end"])
     extra = [t for t in rep_times
              if not any(abs(t - m) < 0.006 for m in man_edges)
