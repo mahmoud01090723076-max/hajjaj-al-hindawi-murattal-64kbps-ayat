@@ -30,6 +30,9 @@ import align_surah as A
 import checks
 
 
+MAX_AUTO_MOVE = 3.0   # seconds: bigger moves are handed back as REVIEW, never applied
+
+
 def cut_file(src, out_path, start, end, bitrate):
     subprocess.run(["ffmpeg", "-v", "quiet", "-y", "-ss", f"{start:.3f}",
                     "-t", f"{end - start:.3f}", "-i", src, "-ac", "1", "-ar", "44100",
@@ -136,6 +139,7 @@ def main():
                      % (args.surah, i + 1, edges[i + 1] - edges[i], edges[i], edges[i + 1]))
 
     moved = 0
+    review = 0
     for k in range(1, len(ay) - offset):
         t = edges[k + offset]
         old = ay[k + offset]["start"]
@@ -146,6 +150,20 @@ def main():
                 if row is not None:
                     row.update(time=t, status=str(pins[str(k)].get("status", "PINNED")), moved="boundary_fix",
                                note=pins[str(k)].get("reason", "pinned"))
+            continue
+        if abs(t - old) > MAX_AUTO_MOVE and str(k) not in pins:
+            # A big move can be right (042/45 moved 23.7 s because a long ASR hole
+            # swallowed the start of the next ayah and the files proved it), but it
+            # must never happen without a human reading the evidence. Leave the cut
+            # where it is and hand the boundary back as REVIEW.
+            row = by_boundary.get(str(k))
+            if row is not None:
+                row.update(time=round(old, 3), status="REVIEW", moved="boundary_fix",
+                           note="moved %.1f s, over the %.0f s cap: %.3f -> %.3f, needs review"
+                                % (abs(t - old), MAX_AUTO_MOVE, old, t))
+            print("  boundary %d REVIEW: would move %.1f s (%.3f -> %.3f), over the cap"
+                  % (k, abs(t - old), old, t), flush=True)
+            review += 1
             continue
         print("  boundary %d %.3f -> %.3f (%s)" % (k, old, t, status), flush=True)
         moved += 1
@@ -179,8 +197,10 @@ def main():
             w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
             w.writeheader()
             w.writerows(rows)
-    print("surah %d: %d boundary(ies) moved, total %.3fs = last end - start %.3fs"
-          % (args.surah, moved, manifest["total_duration"], manifest["source_duration"]))
+    print("surah %d: %d boundary(ies) moved, %d over the %.0f s cap left as REVIEW,"
+          " total %.3fs = last end - start %.3fs"
+          % (args.surah, moved, review, MAX_AUTO_MOVE, manifest["total_duration"],
+             manifest["source_duration"]))
 
 
 if __name__ == "__main__":
