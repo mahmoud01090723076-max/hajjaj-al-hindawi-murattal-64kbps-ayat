@@ -62,7 +62,7 @@ tail -f ../build/NNN/align.log
 
 **٢) القاعدة الحاكمة: القطع ممنوع يقسم كلمة.** السكوت مفضّل مش شرط. أي حد قطعه أعلى من -30 dB بيتأكد بتفريغ **الملفين الناتجين**: آخر كلمة في ملف N هي آخر كلمة في الآية N، وأول كلمة في N+1 هي أول كلمة في الآية N+1. الحالة الوحيدة اللي مستحيل تعدي هي كلمة مقطوعة أو مكررة.
 
-**٣) الحالات المسموحة** (`PASS` · `PASS_TIGHT` · `MAWSUL` · `PASS_ACOUSTIC` · `PASS_MAWSUL_LEAK` · `PASS_MAWSUL_VERIFIED` · `PINNED_LOW_SILENCE`) مشروحة في `METHOD.md` بشروطها. أي `REVIEW` يفضل `REVIEW` لحد ما يتحل — ممنوع يتعدى.
+**٣) الحالات المسموحة** (`PASS` · `PASS_TIGHT` · `MAWSUL` · `PASS_ACOUSTIC` · `PASS_MAWSUL_VERIFIED` · `PASS_MAWSUL_LEAK` · `PASS_MAWSUL_END` · `PASS_MAWSUL_HEAD` · `PASS_MAWSUL_HEAD_JOINED` · `PASS_BORROWED` · `PINNED_LOW_SILENCE` · `PINNED` · `SNAP` · `OK` · `TAIL_CUT`) مشروحة كلها بجدول في `METHOD.md` بشروطها. `SNAP_NONE` و`REVIEW` **ممنوعين** يعدّوا: `SNAP_NONE` بوابة المدد بترفضه، و`REVIEW` يفضل `REVIEW` لحد ما يتحل.
 
 **٤) الحدود المثبتة:** `pinned_boundaries.json` في مجلد السورة، بصيغة `{"<رقم الحد>": {"time": ثانية, "reason": "..."}}`، و`boundary_fix` بيلتزم بيها.
 
