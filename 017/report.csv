@@ -93,7 +93,7 @@ boundary,time,status,level,tail,head,moved,note
 91,1543.575,PASS,-28.3,0.635,0.145,,
 92,1558.35,PASS,-32.9,0.81,0.19,,
 93,1582.91,MAWSUL,-14.8,0.25,0.25,boundary_fix,edges rebuilt from words.json
-94,1601.93,MAWSUL,-15.4,0.15,0.15,mawsu_l,
+94,1602.75,PINNED_LOW_SILENCE,-15.4,0.15,0.15,mawsu_l,"cut 1601.930 sat inside the madd of rasulan, the last word of ayah 94 (ASR span 1600.91-1602.53); measured silence 1602.45-1603.09 separates it from qul (1603.07)"
 95,1618.29,MAWSUL,-17.2,0.15,0.15,mawsu_l,
 96,1631.895,PASS,-29.3,0.215,0.085,,
 97,1665.91,PASS_TIGHT,-28.9,0.25,0.05,,

@@ -35,7 +35,7 @@ boundary,time,status,level,tail,head,moved,note
 33,593.425,PASS,-32.4,0.735,0.425,,
 34,627.765,PASS,-35.9,0.695,0.525,,
 35,653.715,PASS,-32.7,0.565,0.515,,
-36,661.58,MAWSUL,-15.3,0.15,0.15,mawsu_l,
+36,663.6,PINNED_LOW_SILENCE,-15.3,0.15,0.15,mawsu_l,"cut 661.580 sat 20 ms into al-asbab, the last word of ayah 36 (ASR span 661.58-663.16), so 040_036 lost its last word and 040_037 began with it; measured silence 663.10-664.00 separates it from asbabu al-samawati (ayah 37)"
 37,690.49,PASS,-38.8,0.58,0.44,,
 38,702.09,PASS,-34.8,1.28,0.72,,
 39,717.78,PASS,-240.0,3.41,3.33,,
