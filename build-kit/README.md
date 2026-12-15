@@ -1,0 +1,85 @@
+# حزمة العامل — مصحف حجاج الهنداوي آية بآية
+
+حزمة كاملة تشغّل الپایپلاين على أي سورة من غير أي إعداد إضافي.
+
+## المحتويات
+
+```
+build-kit/
+  scripts/               الپایپلاين كامل + البوابات (17 سكربت)
+  METHOD.md              طريقة العمل بالتفصيل: المراحل، الحالات المسموحة، القاعدة الحاكمة
+  source_manifest.json   بصمة كل ملف مصدر (الاسم، الحجم، md5، المدة) لـ١١٤ سورة
+  README.md              الملف ده
+```
+
+## قبل ما تبدأ
+
+1. الماستر لازم يكون موجود في مجلد واحد اسمه `src/`، وفيه `NNN.mp3` لكل سورة (٣ خانات، صفر بادئ).
+2. النص القرآني `uthmani.json` لازم يكون جانب `scripts/`.
+3. `ffmpeg` و`ffprobe` على الـPATH، و`faster-whisper` (موديل `small`، `compute_type=int8`).
+
+## الأوامر بالحرف
+
+```bash
+# سورة قصيرة/متوسطة (أقل من ١٠ دقايق صوت) — كاملة
+cd scripts
+python3 align_surah.py   --surah NNN --audio ../src --text uthmani.json --out ../build/NNN --no-watermark
+python3 gap_audit.py     --surah NNN --audio ../src --text uthmani.json --out ../build/NNN
+python3 loop_fix.py      --surah NNN --audio ../src --text uthmani.json --out ../build/NNN
+python3 boundary_fix.py  --surah NNN --audio ../src --text uthmani.json --out ../build/NNN
+python3 basmala_split.py --surah NNN --audio ../src --text uthmani.json --out ../build/NNN
+python3 madd_pass.py     --surah NNN --audio ../src --text uthmani.json --out ../build/NNN
+python3 round_trip_check.py --surah NNN --audio ../src --text uthmani.json --out ../build/NNN
+python3 tail_trim.py     --surah NNN --audio ../src --text uthmani.json --out ../build/NNN
+python3 silence_trim.py  --surah NNN --audio ../src --out ../build/NNN
+
+# بوابة المدد — إلزامية قبل أي رفع
+python3 duration_gate.py --build ../build --surahs NNN
+```
+
+**الترتيب إلزامي كما هو.** `boundary_fix` لازم يشتغل **قبل** `basmala_split` (بيرفض بعد ما ملف البسملة يتعمل)، و`madd_pass` بعد البسملة، والـ`round_trip_check` بعد `madd_pass`، والبوابة في الآخر.
+
+## السور الطوال (> ١٠ دقايق صوت): لازم مسار القطع
+
+`align_surah` بيفرّغ السورة كلها في نداء واحد، وعلى جهاز بـ١ جيجا رام السور الطوال بتتقتل (rc=137). استخدم `transcribe_long.py` بدلًا منه، وهو بيقسّم الصوت على قطع في السكوت وبيخزّن كل قطعة:
+
+```bash
+python3 transcribe_long.py --surah NNN --audio ../src --text uthmani.json \
+        --out ../build/NNN --budget 3000 --no-watermark
+# لو خرج بـ75: التفريغ لسه بيتجمع، شغّله تاني. لما يخلص بيشغّل align_surah لوحده.
+```
+
+للخطوات اللي بتاخد أكتر من نافذة النداء الواحدة، شغّلها منفصلة وتابع اللوج:
+
+```bash
+setsid nohup python3 transcribe_long.py --surah NNN ... > ../build/NNN/align.log 2>&1 < /dev/null &
+tail -f ../build/NNN/align.log
+```
+
+## البوابات الإلزامية
+
+**١) بوابة المدد (`duration_gate.py`)**: مدة كل ملف mp3 لازم تساوي (نهاية الحد − بدايته) من `report.csv` بفارق ±٥٠ مللي، وأوقات `report.csv` لازم تطابق حدود `manifest.json`. أي ملف برّه ده = السورة ترجع.
+
+**٢) القاعدة الحاكمة: القطع ممنوع يقسم كلمة.** السكوت مفضّل مش شرط. أي حد قطعه أعلى من -30 dB بيتأكد بتفريغ **الملفين الناتجين**: آخر كلمة في ملف N هي آخر كلمة في الآية N، وأول كلمة في N+1 هي أول كلمة في الآية N+1. الحالة الوحيدة اللي مستحيل تعدي هي كلمة مقطوعة أو مكررة.
+
+**٣) الحالات المسموحة** (`PASS` · `PASS_TIGHT` · `MAWSUL` · `PASS_ACOUSTIC` · `PASS_MAWSUL_LEAK` · `PASS_MAWSUL_VERIFIED` · `PINNED_LOW_SILENCE`) مشروحة في `METHOD.md` بشروطها. أي `REVIEW` يفضل `REVIEW` لحد ما يتحل — ممنوع يتعدى.
+
+**٤) الحدود المثبتة:** `pinned_boundaries.json` في مجلد السورة، بصيغة `{"<رقم الحد>": {"time": ثانية, "reason": "..."}}`، و`boundary_fix` بيلتزم بيها.
+
+## الرفع
+
+- كل عامل يشتغل على **مجلدات سورته بس** داخل `NNN/`.
+- **ممنوع** أي عامل يلمس `README.md` الرئيسي في الجذر أو `build-kit/` أو `scripts/` بعد النسخة دي.
+- قبل أي push: `git pull --rebase origin main`، وبعدها push. مفيش force push.
+- الرفع بيتم بعد ما بوابة المدد تعدي بصفر أخطاء، وبعد نسخة 128k (stream copy من الماستر بـ`recut_bitrate.py --copy`، وكل ملف 128k لازم يكون ≥ مثيله 64k).
+
+## شكل مجلد البناء والمخرجات
+
+```
+build/NNN/
+  NNN_000.mp3 ... NNN_NNN.mp3   (ما عدا 001: مفيش 000، و009: مفيش 000)
+  manifest.json                 بدايات ونهايات الآيات + المدد
+  report.csv                    حدود وحالة كل حد
+  roundtrip.csv / roundtrip.json نتيجة الـround-trip
+  pinned_boundaries.json        (اختياري) حدود مثبتة يدويًا
+```
