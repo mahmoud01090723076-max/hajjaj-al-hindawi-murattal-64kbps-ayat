@@ -485,12 +485,16 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
     # boundary must pass normally. When the letters run straight on from the basmala
     # (no silence at all) the proof is instead that speech touches the cut on both
     # sides and the first ayah file is a real file, not a fragment.
-    if out_rows and out_rows[0]["boundary"] == 0 and out_rows[0]["result"] == "REVIEW":
-        row0 = out_rows[0]
+    row0 = next((r for r in out_rows if str(r.get("boundary")) == "0"), None)
+    if row0 is not None and row0["result"] == "REVIEW":
         st = float(row0["sil_tail"] or 0)
         sh = float(row0["sil_head"] or 0)
-        nxt = out_rows[1]["result"] if len(out_rows) > 1 else "missing"
-        next_ok = nxt in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC")
+        # the row after boundary 0 is not out_rows[1]: boundary 0's own row can be
+        # appended anywhere in the list, so the next boundary is looked up by number
+        nxt = next((r["result"] for r in out_rows if str(r.get("boundary")) == "1"), "missing")
+        next_ok = nxt in ("OK", "PASS", "MAWSUL", "PASS_ACOUSTIC", "PASS_MAWSUL_VERIFIED",
+                          "PASS_MAWSUL_HEAD", "PASS_MAWSUL_LEAK", "PASS_MAWSUL_END",
+                          "PINNED", "PINNED_LOW_SILENCE")
         bsim, bok = "", False
         bpath = os.path.join(out_dir, "%03d_000.mp3" % surah)
         if os.path.exists(bpath):
@@ -574,6 +578,12 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
                             " %.2fs, next boundary %s, failed: %s"
                             % (bsim or 0.0, st, sh, nxt, ", ".join(failed) or "none"))
 
+    # one row per boundary, the last verdict winning: a boundary judged twice must not
+    # leave two rows behind
+    seen = {}
+    for r in out_rows:
+        seen[str(r.get("boundary"))] = r
+    out_rows = [seen[k] for k in sorted(seen, key=lambda x: int(x) if str(x).isdigit() else 0)]
     with open(os.path.join(out_dir, "roundtrip.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS)
         w.writeheader()
