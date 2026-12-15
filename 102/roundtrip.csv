@@ -1,0 +1,10 @@
+boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,tail_skel_asr,head_skel_exp,head_skel_asr,tail_sim,head_sim,sil_tail,sil_head,tail_ok,head_ok,leak_tail,leak_head,result,note,basmala_sim,sil_max,next_result
+0,4.09,PASS,,/,,,,,,,,,,,,,,,OK,"basmala edge: judged by basmala_split, not an ayah-to-ayah cut",,,
+1,7.305,PASS,False,4.0/4.0,ايم الهاكم التكاسر,حتي زرتم المقابر,هكمتكثر,مهكمتكسر,حتزرتم,حتزرتممقبر,1.0,1.0,0.15,0.53,True,True,False,False,OK,text matches,,,
+2,10.7,PINNED_LOW_SILENCE,,/,,,,,,,,,,,,,,,PINNED_LOW_SILENCE,manual pin accepted on transcription evidence: PINNED 10.70: ASR put the ayah-2/3 cut inside zurtum; ayah 2 = hatta zurtumu al-maqabir,,,
+3,14.55,PINNED_LOW_SILENCE,,/,,,,,,,,,,,,,,,PINNED_LOW_SILENCE,manual pin accepted on transcription evidence: PINNED 14.55 (measured pause 14.22-14.88): ends ayah 3 kalla sawfa ta lamun,,,
+4,19.3,PINNED_LOW_SILENCE,,/,,,,,,,,,,,,,,,PINNED_LOW_SILENCE,manual pin accepted on transcription evidence: PINNED 19.30 (measured pause 19.15-19.45): ends ayah 4 thumma kalla sawfa ta lamun,,,
+5,24.08,PASS,False,4.0/4.0,الو تعلمون علم اليقين,لترون الجحيم,علمقن,لتعلمنعلمقن,لترنجحم,لترنجحم,1.0,1.0,0.26,0.25,True,True,False,False,OK,text matches,,,
+6,27.875,PASS,False,4.0/4.0,لترون الجحيم,ثم لترونها,لترنجحم,لترنجحم,ثملترنه,ثملترنه,1.0,1.0,0.37,0.37,True,True,False,False,OK,text matches,,,
+7,34.445,PASS,False,4.0/4.0,النهاعين اليقين,ثم لتسال نيق,عنقن,نهعنقن,ثملتسلن,ثملتسلنق,1.0,1.0,0.25,0.25,True,True,False,False,OK,text matches,,,
+9,42.47,TAIL_CUT,,,,,,,,,,,,,,,,,TAIL_CUT,end of surah,,,
