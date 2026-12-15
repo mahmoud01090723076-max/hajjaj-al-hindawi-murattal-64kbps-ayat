@@ -21,6 +21,8 @@ NNN/NNN_001.mp3   الآية الأولى
 كل مجلد سورة فيه كمان:
 - `manifest.json` — بدايات ونهايات الآيات ومددها.
 - `report.csv` — حدود الآيات وحالة كل حد (`PASS` · `PASS_TIGHT` · `MAWSUL` · `PASS_ACOUSTIC` · `PASS_MAWSUL_LEAK` · `PASS_MAWSUL_VERIFIED` · `PINNED_LOW_SILENCE`).
+- `words.json` — أوقات الكلمات اللي السورة اتبنت عليها (من التفريغ بعد إصلاح الفراغات): كل عنصر `[start, end, text]` في `spans`. ده اللي بيخلّي فحص «القطع جوّه كلمة» ممكن من غير تفريغ: `build-kit/scripts/boundary_audit.py --build .` بيقرا `report.csv` + `words.json` ويحكم كل حد بقاعدة المالك (تحت -30 dB مقبول كسكوت، فوقها لازم يكون بين كلمتين بمسافة 30 مللي، أو يتفرّغ الملفين).
+
 - `roundtrip.json` و`roundtrip.csv` — نتيجة بوابة الـround-trip: كل حد اتقاس على الماستر واتأكد إن الكلمة اللي قبله واللي بعده سليمة. الملفان دول هما دليل الجودة داخل المستودع، ومحتواهم لازم يكون صفر `REVIEW`.
 
 ## البوابات
