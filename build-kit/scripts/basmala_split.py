@@ -268,6 +268,9 @@ def main():
         # for a 39-file surah) and re-cut NNN_000 from the wrong slice, because ay[0] was
         # the basmala row and the code read it as ayah 1.
         ay.pop(0)
+        # the report keeps a row per boundary: drop the old boundary-0 row too, or the
+        # rebuilt one is written on top of it and report.csv carries two rows for 0
+        rows = [r for r in rows if str(r.get("boundary", "")) != "0"]
         has_000 = False
 
     dur1 = ay[0]["end"]
