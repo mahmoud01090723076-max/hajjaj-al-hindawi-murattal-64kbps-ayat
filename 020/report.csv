@@ -127,7 +127,7 @@ boundary,time,status,level,tail,head,moved,note
 125,1553.39,PASS,-40.2,0.65,0.27,,
 126,1564.825,PASS,-35.4,0.145,0.155,,
 127,1579.57,PASS,-35.9,0.67,1.07,,
-128,1594.715,PASS_TIGHT,-27.5,0.095,2.525,,
+128,1597.7,PINNED_LOW_SILENCE,-27.5,0.095,2.525,,"cut 1594.715 sat 55 ms inside la-ayat (1593.38-1594.77), so 020_128 lost the last words of ayah 128 (la-uli al-nuha); measured silence 1597.28-1598.09 separates it from ayah 129 (wa-lawla kalimatu)"
 129,1610.595,PASS,-37.5,0.635,0.305,,
 130,1634.64,PASS,-38.1,0.48,0.3,,
 131,1658.72,PASS_TIGHT,-26.0,0.26,0.04,,
