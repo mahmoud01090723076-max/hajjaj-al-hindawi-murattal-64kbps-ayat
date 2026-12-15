@@ -5,5 +5,6 @@
  "review": [],
  "passed": true,
  "window": 4.0,
- "fallback": 8.0
+ "fallback": 8.0,
+ "manual": "boundary 94 pinned at 1202.30: PINNED: cut was 1201.510, inside the ayah's last word (master: وعدهم 1199.65-1201.01، عدة 1201.01-1202.03؛ the cut at 1201.51 fell inside it). Moved to 1202.30, the deepest frame before 'وكلهم' (-31.4 dB). Re-cut files transcribed: 019_094 ends '...لقد أحصاهم وعدهم عدا' and 019_095 starts 'وكلهم آتيه يوم القيامة فردا'."
 }

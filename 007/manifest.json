@@ -1379,15 +1379,15 @@
    "ayah": 195,
    "file": "007_195.mp3",
    "start": 4022.695,
-   "end": 4050.21,
-   "duration": 27.515
+   "end": 4053.25,
+   "duration": 30.555
   },
   {
    "ayah": 196,
    "file": "007_196.mp3",
-   "start": 4050.21,
+   "start": 4053.25,
    "end": 4062.65,
-   "duration": 12.44
+   "duration": 9.4
   },
   {
    "ayah": 197,
@@ -1461,7 +1461,7 @@
   }
  ],
  "total_duration": 4210.444,
- "source_duration": 4212.76,
+ "source_duration": 4210.44,
  "gap_audit": {
   "filled": [
    {

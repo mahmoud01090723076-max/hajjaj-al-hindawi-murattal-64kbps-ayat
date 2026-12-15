@@ -194,7 +194,7 @@ boundary,time,status,level,tail,head,moved,note
 192,3988.865,PASS,-40.2,0.535,1.465,,
 193,4005.05,PASS,-30.5,0.54,1.94,,
 194,4022.695,PASS,-37.0,1.865,0.195,,
-195,4050.21,PASS_TIGHT,-23.5,0.3,0.18,,
+195,4053.250,PINNED,-23.5,0.3,0.18,pinned,"PINNED: cut was 4050.210, inside 'تنظرون' (4050.09-4052.73 on the master). Moved to 4053.25, the deepest frame before 'إن' (-44.7 dB, silence 0.58/0.15). Re-cut files transcribed: 007_195 ends '...فكيدون فلا تنظرون' and 007_196 starts 'إن ولي الله الذي نزل الكتاب'."
 196,4062.65,PASS,-36.8,0.62,0.56,,
 197,4077.325,PASS,-26.4,0.215,0.085,,
 198,4090.99,PASS,-29.4,0.41,0.27,,
