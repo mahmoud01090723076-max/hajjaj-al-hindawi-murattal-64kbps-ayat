@@ -1,0 +1,10 @@
+{
+ "71": {
+  "time": 1742.6,
+  "reason": "The automatic boundary sat at 1761.80, inside ayah 72: 009_071 ended with '...جنات عدم' and 009_072 began with 'ورضوان من الله', so ayah 72's opening 'وعد الله المؤمنين والمؤمنات جنات تجري من تحتها الأنهار خالدين فيها ومساكن طيبة في جنات عدن التي وعدهم' was cut away. The DP had swallowed it into ayah 71 because the ASR inserted a '121.' token at 1741.8. Measured on the master: ayah 71's 'حكيم' ends 1741.82, ayah 72's 'وعد' starts 1742.85, and the gap between them is 1.0 s of silence reaching -56 dB at 1742.65. Cut pinned at 1742.60."
+ },
+ "122": {
+  "time": 2989.1,
+  "reason": "The automatic cut at 2981.343 fell inside the word 'قومهم' (-14.3 dB): 009_122 ended with 'ولينذر' and 009_123 started with 'ياتيونهم', so ayah 122's tail 'قومهم إذا رجعوا إليهم لعلهم يحذرون' was split. Measured on the master: 'يحذرون' ends 2988.10, ayah 123's 'يا أيها' starts 2989.40, and the gap between them is 1.2 s of silence reaching -58 dB at 2989.15. Cut pinned at 2989.10, 0.30 s before the onset."
+ }
+}
