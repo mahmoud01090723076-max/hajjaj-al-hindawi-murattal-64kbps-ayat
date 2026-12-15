@@ -1,5 +1,5 @@
 boundary,time,status,level,tail,head,moved,note
-0,3.92,PASS,,0.14,0.86,,silence -12dB | silence -12dB
+0,4.7,PINNED_LOW_SILENCE,,0.14,0.86,,boundary 0 moved 3.92 -> 4.70: «الرحيم» ends 3.76 (energy decays to 3.9) and «يا» starts 4.40 by ASR / 4.78 by energy; the cut at 3.92 sat in the madd decay (-29.9 dB) and split the join. Deepest point between them is 4.72 (-48.7 dB); pinned at 4.70.
 1,20.99,PASS,-39.3,0.6,1.14,,
 2,48.31,PASS,-37.8,0.6,0.54,,
 3,68.235,PINNED_LOW_SILENCE,-42.3,0.725,0.615,boundary_fix,
