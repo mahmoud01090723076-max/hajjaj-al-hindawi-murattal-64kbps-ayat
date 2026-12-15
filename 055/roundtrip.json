@@ -1,0 +1,10 @@
+{
+ "surah": 55,
+ "boundaries": 78,
+ "ok": 78,
+ "review": [],
+ "window": 4.0,
+ "fallback": 8.0,
+ "passed": true,
+ "manual": "boundaries 0,3,14,42,74 verified by transcribing both cut files (round_trip_check madd_end presence window mishears the repeated refrain 'ربكما'/'فبأي آلاء'; file-level transcription proves both edges)"
+}
