@@ -1,0 +1,7 @@
+{
+ "3": {
+  "time": 68.235,
+  "status": "PINNED_LOW_SILENCE",
+  "reason": "madd_end moved the cut from 67.795 to 68.235 to cover a 1.04 s ASR hole holding the rest of the ayah; nothing within 0.35 s is 6 dB quieter (cut already sits at -52.1 dB). Verdict moved to the transcript: 049_003 transcribes '...لهم مغفرة وأجر عظيم' (last word of ayah 3) and 049_004 starts 'إن الذين ينادونك من وراء' (first word of ayah 4); the master at 64-71 s reads 'وأجر عظيم إن الذين', so nothing is split or repeated."
+ }
+}
