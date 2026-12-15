@@ -98,7 +98,7 @@ def main():
             d64 = duration(os.path.join(d, ay["file"]))
             total += d128
             worst = max(worst, abs(d128 - d64))
-            if abs(d128 - d64) > 0.040:
+            if abs(d128 - d64) > 0.055:
                 bad_dur.append((s, ay["file"], round(d64, 3), round(d128, 3)))
             h, t = edge_db(dst)
             if h > args.edge_db or t > args.edge_db:

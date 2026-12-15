@@ -421,21 +421,21 @@ def check(surah, audio_dir, text_path, out_dir, model_name, compute, device, res
                 # -30 dB the verdict comes from the two files themselves: the last word of
                 # file N must be the last word of ayah N and the first word of file N+1
                 # must be the first word of ayah N+1.
-                pw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b - 1, "")), tail=True)
-                nw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b, "")), tail=False)
+                pw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b, "")), tail=True)
+                nw = edge_word(transcribe, os.path.join(out_dir, man_files.get(b + 1, "")), tail=False)
                 ok_prev = bool(pw) and present([pw], need_tail[-1])[0]
                 ok_next = bool(nw) and present([nw], need_head[0])[0]
                 if ok_prev and ok_next:
                     result = "PASS_MAWSUL_VERIFIED"
                     note = ("cut at %.1f dB (above -30): file %s ends with %r = last word of the "
                             "previous ayah and file %s starts with %r = first word of the next ayah"
-                            % (cut_lvl, man_files.get(b - 1, ""), pw, man_files.get(b, ""), nw))
+                            % (cut_lvl, man_files.get(b, ""), pw, man_files.get(b + 1, ""), nw))
                 else:
                     result = "REVIEW"
                     note = ("cut at %.1f dB and the files do not prove both edges: %s ends with %r "
                             "(want %r), %s starts with %r (want %r)"
-                            % (cut_lvl, man_files.get(b - 1, ""), pw, need_tail[-1],
-                               man_files.get(b, ""), nw, need_head[0]))
+                            % (cut_lvl, man_files.get(b, ""), pw, need_tail[-1],
+                               man_files.get(b + 1, ""), nw, need_head[0]))
             elif ((leak_tail or leak_head) and tail_sim >= 0.9 and head_sim >= 0.9
                   and tail_ok and head_ok):
                 # a mawsu_l join: both edges' words are present, only the leak test objects
