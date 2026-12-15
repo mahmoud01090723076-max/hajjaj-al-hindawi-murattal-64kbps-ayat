@@ -1,0 +1,7 @@
+{
+ "41": {
+  "time": 221.82,
+  "status": "PINNED",
+  "reason": "PINNED: cut was 216.280, inside 'الشمال' (master word 215.20-221.24 covers 'الشمال ما أصحاب الشمال'), so the second half of ayah 41 was landing in file 42. Moved to 221.82 (-35.9 dB, silence 0.34/0.15). Re-cut: 056_041 ends with ayah 41 complete and 056_042 starts 'في سموم وحميم'."
+ }
+}

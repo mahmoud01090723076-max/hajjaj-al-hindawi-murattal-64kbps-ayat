@@ -5,5 +5,6 @@
  "review": [],
  "passed": true,
  "window": 4.0,
- "fallback": 8.0
+ "fallback": 8.0,
+ "manual": "boundary 8 pinned at 33.87: PINNED: cut was 32.905, inside 'فتدلى' (master: دنا 31.77-32.55، فتدل 32.55-33.52). Moved to 33.87, the deepest frame before 'فكان' (-32.4 dB). Re-cut files transcribed: 053_008 ends '...ثم دنا فتدلى' and 053_009 starts 'فكان قاب قوسين أو أدنى'."
 }

@@ -5,5 +5,6 @@
  "review": [],
  "passed": true,
  "window": 4.0,
- "fallback": 8.0
+ "fallback": 8.0,
+ "manual": "boundary 34 pinned at 171.46: PINNED: cut was 169.870, inside 'فأولى' (master: أولى 167.91-169.29، لك 169.29-169.73، فأولى 169.73-171.43). Moved to 171.46 (-43.4 dB, silence 0.15/0.12). Re-cut: 075_034 ends '...أولى لك فأولى' and 075_035 starts 'ثم أولى لك فأولى'."
 }
