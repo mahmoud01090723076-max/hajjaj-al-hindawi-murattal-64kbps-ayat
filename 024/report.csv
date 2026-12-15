@@ -59,7 +59,7 @@ boundary,time,status,level,tail,head,moved,note
 57,1401.255,PASS,-40.4,0.535,19.085,,
 58,1461.885,PASS,-43.0,0.665,0.595,,
 59,1483.075,PASS,-40.8,2.655,0.355,,
-60,1514.51,MAWSUL,-14.9,0.15,0.15,mawsu_l,
+60,1521.340,PASS_MAWSUL_VERIFIED,-240.0,4.000,1.080,pinned,"pinned at 1521.34 inside the measured digital silence 1516.32-1522.36 on the master, 1.04 s before «ليس» (ayah 61's first word). The automatic cut at 1514.51 sat on the onset of «عليم» (ayah 60's last word, master 1514.52-1516.10) and pushed it to the head of 024_061. Proof from the two output files: 024_060 ends «...وهسميع عليم», 024_061 starts «ليس على الأعمى حرج»."
 61,1611.4,PASS,-36.6,0.49,0.41,,
 62,1657.69,PASS_TIGHT,-34.3,0.26,0.04,,
 63,1692.0,PASS,-16.7,0.15,0.15,boundary_fix,
