@@ -93,7 +93,7 @@ boundary,time,status,level,tail,head,moved,note
 91,1175.8,MAWSUL,-9.6,0.15,0.15,madd_end,"mawsu_l: cut was inside 'ولدي', moved after it"
 92,1183.365,PASS_TIGHT,-32.8,0.275,0.025,,
 93,1197.72,MAWSUL,-4.2,0.15,0.15,madd_end,"mawsu_l: cut was inside 'عبدا', moved after it"
-94,1202.300,PINNED,-13.8,0.65,0.65,pinned,"PINNED: cut was 1201.510, inside the ayah's last word (master: وعدهم 1199.65-1201.01، عدة 1201.01-1202.03؛ the cut at 1201.51 fell inside it). Moved to 1202.30, the deepest frame before 'وكلهم' (-31.4 dB). Re-cut files transcribed: 019_094 ends '...لقد أحصاهم وعدهم عدا' and 019_095 starts 'وكلهم آتيه يوم القيامة فردا'."
+94,1202.300,PINNED,-31.4,0.04,0.09,pinned,"PINNED: cut was 1201.510, inside the ayah's last word (master: وعدهم 1199.65-1201.01، عدة 1201.01-1202.03؛ the cut at 1201.51 fell inside it). Moved to 1202.30, the deepest frame before 'وكلهم' (-31.4 dB). Re-cut files transcribed: 019_094 ends '...لقد أحصاهم وعدهم عدا' and 019_095 starts 'وكلهم آتيه يوم القيامة فردا'."
 95,1209,PINNED_LOW_SILENCE,-29.5,0.145,0.155,madd_end,cut at 1210.325 sat inside alladhina (1209.87-1211.51) and had swallowed inna (1209.05-1209.87) into the previous file; pinned just before inna
 96,1220.115,PASS,-38.6,3.195,0.785,,
 97,1233.91,PASS_ACOUSTIC,-30.9,1.91,0.45,madd_end,asr hole of 1.18s after the cut holds the rest of the ayah; cut moved after it
