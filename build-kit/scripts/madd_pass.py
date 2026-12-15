@@ -483,6 +483,32 @@ def main():
     if snapped:
         print("surah %d: snapped %d moved boundary(ies) to the deepest point" % (args.surah, snapped), flush=True)
 
+    # The manifest is written from ay[], so ay[] is the record. The madd move and the
+    # snap each cut and update ay[] in their own step; if a run dies between the two,
+    # or a snap keeps the manifest time while writing an older cut, the file and the
+    # record drift apart and the duration gate cannot see it (the span still matches).
+    # Re-cut every boundary this run touched from ay[] so the files are, byte for byte,
+    # the times that are about to be written.
+    if not args.dry_run and moved:
+        touched = set()
+        for r in rows:
+            if str(r.get("moved", "")) in ("madd_end", "boundary_fix") or \
+                    str(r.get("status", "")).upper() in ("SNAP", "SNAP_NONE", "MAWSUL"):
+                if str(r.get("boundary", "")).isdigit():
+                    touched.add(int(r["boundary"]))
+        for k in sorted(touched):
+            left, right = k - 1 + offset, k + offset
+            if not (0 <= left < len(ay) and 0 <= right < len(ay)):
+                continue
+            d1 = cut_file(src, os.path.join(args.out, ay[left]["file"]),
+                          ay[left]["start"], ay[left]["end"], args.bitrate)
+            d2 = cut_file(src, os.path.join(args.out, ay[right]["file"]),
+                          ay[right]["start"], ay[right]["end"], args.bitrate)
+            ay[left]["duration"] = round(d1, 3)
+            ay[right]["duration"] = round(d2, 3)
+        print("surah %d: re-cut %d touched boundary pair(s) at the recorded times"
+              % (args.surah, len(touched)), flush=True)
+
     if args.dry_run:
         print("surah %d: %d boundary(ies) would move" % (args.surah, moved))
         return
