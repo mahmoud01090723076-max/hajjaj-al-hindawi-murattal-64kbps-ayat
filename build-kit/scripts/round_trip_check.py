@@ -92,6 +92,7 @@ def skeleton(word):
     w = word
     if len(w) > 3 and w.startswith("ال"):
         w = w[2:]
+    kept = w
     w = "".join(ch for ch in w if ch not in "اوياء")
     w = w.replace("ة", "ه").replace("ى", "ي")
     out = []
@@ -99,7 +100,10 @@ def skeleton(word):
         if out and out[-1] == ch:
             continue
         out.append(ch)
-    return "".join(out)
+    # A word made only of the dropped long vowels («أو», «و», «يا») skeletons to "" and
+    # then present() can never match it: 018/41 heard «او» for the expected «او» and the
+    # verdict was a defect. Keep the word itself when nothing is left.
+    return "".join(out) or kept
 
 
 def join_disjoint_letters(tokens):
