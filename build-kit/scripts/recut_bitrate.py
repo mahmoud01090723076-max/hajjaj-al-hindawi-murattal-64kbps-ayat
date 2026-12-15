@@ -114,13 +114,20 @@ def main():
             # encoder. What matters is that the copy holds all of [start, end] and at
             # most one frame beyond it (the least a stream copy can overshoot).
             if args.copy:
-                need = end - start
-                if d128 < need - 0.001:
-                    bad_dur.append((s, ay["file"], "shorter than its span",
-                                    round(need, 3), round(d128, 3)))
-                elif d128 - need > FRAME + 0.006:
-                    bad_dur.append((s, ay["file"], "more than one frame past the end",
-                                    round(need, 3), round(d128, 3)))
+                # explicit seconds, not "a frame": the copy may start up to 26 ms after
+                # `start`, must reach `end` within 26 ms, and may not run more than 52 ms
+                # past it. Decoded mp3 durations carry the frame grid plus padding, so a
+                # tighter test rejects files that are acoustically exact.
+                got_start, got_end = head, head + d128
+                if got_start > start + 0.026:
+                    bad_dur.append((s, ay["file"], "starts late",
+                                    round(start, 3), round(got_start, 3)))
+                elif got_end < end - 0.026:
+                    bad_dur.append((s, ay["file"], "ends before the ayah",
+                                    round(end, 3), round(got_end, 3)))
+                elif got_end > end + 0.052:
+                    bad_dur.append((s, ay["file"], "runs past the ayah",
+                                    round(end, 3), round(got_end, 3)))
             elif d128 < d64 - 0.0005:
                 bad_dur.append((s, ay["file"], round(d64, 3), round(d128, 3), "shorter than 64k"))
             elif d128 - d64 > 3 * FRAME:
