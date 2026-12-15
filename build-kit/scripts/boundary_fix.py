@@ -59,8 +59,14 @@ def main():
 
     manifest = json.load(open(man_path, encoding="utf-8"))
     ay = manifest["ayahs"]
-    if int(ay[0].get("ayah", 1)) == 0:
-        sys.exit("surah %d: basmala file already split out; run this before basmala_split" % args.surah)
+    # The basmala file can already be split out. Boundary k is then the end of
+    # file k, which with the basmala in place is ay[k] and ay[k+1]; without it,
+    # ay[k-1] and ay[k]. The words either side are the same pair in both layouts,
+    # so only the two files that get re-cut move with the offset.
+    offset = 1 if int(ay[0].get("ayah", 1)) == 0 else 0
+    if offset:
+        print("surah %d: basmala already split out; boundary 0 kept, ayah boundaries re-placed"
+              % args.surah, flush=True)
     words = json.load(open(words_path, encoding="utf-8"))["words"]
     ayahs, _ = A.load_text(args.text, args.surah)
 
@@ -83,9 +89,14 @@ def main():
     # Rebuild every edge from words.json instead of patching the manifest: after a
     # gap repair the old manifest can hold a 0.4 s ayah next to a 49 s one, and mixing
     # new boundaries with those stale starts produced a negative duration for ffmpeg.
-    edges = [round(float(words[0][0]), 3)]
+    # edges[i] is the edge before file i: boundary k is then edges[k + offset].
+    # With the basmala file in place, boundary 0 is its own edge and is kept; every
+    # later boundary k still sits between the same two ayat, ay[k] and ay[k+1].
+    edges = [round(float(ay[0]["start"]), 3)] if offset else [round(float(words[0][0]), 3)]
     statuses = {}
-    for k in range(1, len(ay)):
+    if offset:
+        edges.append(round(float(ay[0]["end"]), 3))
+    for k in range(1, len(ay) - offset):
         if (k - 1) in last and k in first:
             lo = words[last[k - 1]][1]
             hi = words[first[k]][0]
@@ -106,13 +117,14 @@ def main():
         pins = json.load(open(pin_path, encoding="utf-8"))
     for key in sorted(pins, key=int):
         k = int(key)
-        if not (1 <= k < len(edges) - 1):
+        j = k + offset
+        if not (1 <= k and j < len(edges) - 1):
             sys.exit("surah %d: pinned boundary %d is out of range" % (args.surah, k))
         t = round(float(pins[key]["time"]), 3)
-        if not (edges[k - 1] + 0.05 <= t <= edges[k + 1] - 0.05):
+        if not (edges[j - 1] + 0.05 <= t <= edges[j + 1] - 0.05):
             sys.exit("surah %d: pinned boundary %d at %.3f breaks the edge order (%.3f..%.3f)"
-                     % (args.surah, k, t, edges[k - 1], edges[k + 1]))
-        edges[k] = t
+                     % (args.surah, k, t, edges[j - 1], edges[j + 1]))
+        edges[j] = t
         statuses[k] = str(pins[key].get("status", "PINNED"))
     if pins:
         print("surah %d: %d pinned boundary(ies) from pinned_boundaries.json"
@@ -124,9 +136,9 @@ def main():
                      % (args.surah, i + 1, edges[i + 1] - edges[i], edges[i], edges[i + 1]))
 
     moved = 0
-    for k in range(1, len(ay)):
-        t = edges[k]
-        old = ay[k]["start"]
+    for k in range(1, len(ay) - offset):
+        t = edges[k + offset]
+        old = ay[k + offset]["start"]
         status = statuses.get(k, "PASS")
         if abs(t - old) < 0.005:
             if str(k) in pins:
@@ -139,11 +151,12 @@ def main():
         moved += 1
         if args.dry_run:
             continue
-        d0 = cut_file(src, os.path.join(args.out, ay[k - 1]["file"]),
-                      edges[k - 1], t, args.bitrate)
-        d1 = cut_file(src, os.path.join(args.out, ay[k]["file"]), t, edges[k + 1], args.bitrate)
-        ay[k - 1].update(end=round(t, 3), duration=round(d0, 3))
-        ay[k].update(start=round(t, 3), duration=round(d1, 3))
+        d0 = cut_file(src, os.path.join(args.out, ay[k + offset - 1]["file"]),
+                      edges[k + offset - 1], t, args.bitrate)
+        d1 = cut_file(src, os.path.join(args.out, ay[k + offset]["file"]), t,
+                      edges[k + offset + 1], args.bitrate)
+        ay[k + offset - 1].update(end=round(t, 3), duration=round(d0, 3))
+        ay[k + offset].update(start=round(t, 3), duration=round(d1, 3))
         row = by_boundary.get(str(k))
         if row is not None:
             row.update(time=t, status=status, moved="boundary_fix")
