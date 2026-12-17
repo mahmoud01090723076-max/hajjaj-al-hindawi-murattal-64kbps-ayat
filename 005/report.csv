@@ -13,7 +13,7 @@ boundary,time,status,level,tail,head,moved,note
 11,446.38,PASS,-39.7,0.48,0.56,,
 12,509.77,PASS,-38.6,0.59,19.51,boundary_fix,
 13,547.700,PINNED,-51.4,0.57,0.19,pinned,"PINNED: the cut was at 548.963, inside 'الذين' (master word timings: ومن 547.82-548.34، الذين 548.34-549.32). Moved to 547.70, the deepest frame between 'المحسنين' and 'ومن' (-51.4 dB, silence 0.57 s tail / 0.19 s head)."
-14,578.617,PASS_MAWSUL_VERIFIED,-31.1,0.15,0.15,boundary_fix,PASS_MAWSUL_VERIFIED: boundary_fix wanted to move this cut 3.2 s to 575.440 (over the 3 s cap); that point is speech (-17.5 dB) and would cut inside ayah 14. The cut stays at 578.617 (-31.1 dB). Both uploaded files transcribed: 005_014.mp3 ends '...وسوف ينبئهم الله بما كانوا يصنعون' = ayah 14 complete; 005_015.mp3 starts 'يا أهل الكتاب قد جاءكم رسولنا' = ayah 15 from its first word.
+14,578.617,PASS_MAWSUL_VERIFIED,-31.1,0.15,0.15,boundary_fix,PASS_MAWSUL_VERIFIED: boundary_fix wanted to move this cut 3.2 s to 575.440 (over the 3 s cap); that point is speech (-17.5 dB) and would cut inside ayah 14. The cut stays at 578.617 (-31.1 dB). Both uploaded files transcribed: 005014.mp3 ends '...وسوف ينبئهم الله بما كانوا يصنعون' = ayah 14 complete; 005015.mp3 starts 'يا أهل الكتاب قد جاءكم رسولنا' = ayah 15 from its first word.
 15,608.37,PASS,-38.0,0.68,0.48,,
 16,627.6,PASS,-32.5,0.47,0.49,,
 17,668.98,MAWSUL,-26.9,0.15,0.15,mawsu_l,

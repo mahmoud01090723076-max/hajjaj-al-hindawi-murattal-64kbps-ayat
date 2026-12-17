@@ -20,7 +20,7 @@ boundary,time,align_status,structural,window,tail_text,head_text,tail_skel_exp,t
 18,178.875,PASS,False,4.0/4.0,الا لديه رقيب عتيد,وداءت سكوش,رقبعتد,للدهرقبعتد,جتسكره,دتسكش,1.0,0.5,0.42,0.42,True,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
 19,190.295,PASS_TIGHT,False,4.0/4.0,قالك ما كنت منه تحيد,ونفخ في الصور لا,منهتحد,قلكمكنتمنهتحد,نفخف,نفخفصرل,1.0,1.0,0.04,0.89,True,True,False,False,OK,text matches,,,
 20,197.34,PASS,False,4.0/4.0,ذلك يوم الوعيد,و جاء كل نفسي,معد,ذلكمعد,جتكل,جكلنفس,1.0,1.0,0.41,0.4,True,False,False,False,PASS_ACOUSTIC,"boundary in verified silence, text not matching",,,
-21,207.7,MAWSUL,False,4.0/4.0,ايوا وشهيد,لقد كنت في غفله,سقشهد,شهد,لقدكنت,لقدكنتفغفله,1.0,1.0,0.0,0.0,False,True,False,False,PASS_MAWSUL_VERIFIED,cut at -17.1 dB (above -30): file 050_021.mp3 ends with 'وشهيد' = last word of the previous ayah and file 050_022.mp3 starts with 'لقد' = first word of the next ayah,,,
+21,207.7,MAWSUL,False,4.0/4.0,ايوا وشهيد,لقد كنت في غفله,سقشهد,شهد,لقدكنت,لقدكنتفغفله,1.0,1.0,0.0,0.0,False,True,False,False,PASS_MAWSUL_VERIFIED,cut at -17.1 dB (above -30): file 050021.mp3 ends with 'وشهيد' = last word of the previous ayah and file 050022.mp3 starts with 'لقد' = first word of the next ayah,,,
 22,221.38,PASS,False,4.0/4.0,فبصرك اليوم حديد,وقال قرينه هذا ما لدي,محد,فبصركمحد,قلقرنه,قلقرنههذملد,1.0,1.0,0.12,0.77,True,True,False,False,OK,text matches,,,
 23,227.21,PASS,False,8.0/4.0,وقال قرينه هذا ما لدي عتيد,القيا في جهن مكله فاقر,لدعتد,قلقرنههذملدعتد,قف,قفجهنمكلهفقر,1.0,1.0,0.29,0.45,True,True,False,False,OK,text matches,,,
 24,233.18,PASS,False,4.0/4.0,ان مكل كفار عنيد,من ناعل الخير معتدم,كفرعند,نمكلكفرعند,منعلخر,مننعلخرمعتدم,1.0,1.0,0.4,0.39,True,True,False,False,OK,text matches,,,

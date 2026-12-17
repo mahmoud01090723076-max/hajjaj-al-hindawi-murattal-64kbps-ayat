@@ -12,7 +12,7 @@ boundary,time,status,level,tail,head,moved,note
 10,40.745,PASS,-39.0,0.495,0.445,,
 11,44.79,PASS,-37.9,1.6,0.1,,
 12,49.705,PASS,-37.3,0.155,0.145,,
-13,53.22,PASS_MAWSUL_VERIFIED,-27.6,0.15,0.15,pinned,"mawsu_l: cut was inside 'شهودا', moved after it | SNAP_NONE: nothing 6 dB quieter within 0.35 s, cut sits at -39.8 dB | PASS_MAWSUL_VERIFIED: cut at -27.6 dB (above -30). Files transcribed on the cut: 074_013.mp3 ends with 'وابنين شهود' = last word of ayah 13 (شهودا); 074_014.mp3 starts with 'ومهت له تمهيدا' = first word of ayah 14 (ومهدت). No word split, no duplication."
+13,53.22,PASS_MAWSUL_VERIFIED,-27.6,0.15,0.15,pinned,"mawsu_l: cut was inside 'شهودا', moved after it | SNAP_NONE: nothing 6 dB quieter within 0.35 s, cut sits at -39.8 dB | PASS_MAWSUL_VERIFIED: cut at -27.6 dB (above -30). Files transcribed on the cut: 074013.mp3 ends with 'وابنين شهود' = last word of ayah 13 (شهودا); 074014.mp3 starts with 'ومهت له تمهيدا' = first word of ayah 14 (ومهدت). No word split, no duplication."
 14,56.49,PASS,-35.1,0.14,0.16,,
 15,60.64,MAWSUL,-31.3,0.15,0.15,mawsu_l,
 16,68.83,PASS,-36.5,0.22,0.08,,
@@ -38,7 +38,7 @@ boundary,time,status,level,tail,head,moved,note
 36,228.09,PASS_TIGHT,-30.2,0.26,0.04,,
 37,237.5,MAWSUL,-14.6,0.15,0.15,mawsu_l,
 38,242.92,PASS,-34.8,0.19,0.11,,
-39,247.56,PINNED,-42.5,0.39,0.16,pinned,"PINNED: madd_pass SNAP moved the cut to 246.84 where the master measures -16.9 dB (inside 'اليمين'); the real dip is 247.10-247.72 with its deepest frame at 247.56 (-42.5 dB, silence 0.39 s tail / 0.16 s head). Files re-cut on the master and transcribed: 074_039.mp3 ends 'إلا أصحاب اليمين' = ayah 39 complete, 074_040.mp3 starts 'في رنة يتساءلون' = ayah 40 from its first word."
+39,247.56,PINNED,-42.5,0.39,0.16,pinned,"PINNED: madd_pass SNAP moved the cut to 246.84 where the master measures -16.9 dB (inside 'اليمين'); the real dip is 247.10-247.72 with its deepest frame at 247.56 (-42.5 dB, silence 0.39 s tail / 0.16 s head). Files re-cut on the master and transcribed: 074039.mp3 ends 'إلا أصحاب اليمين' = ayah 39 complete, 074040.mp3 starts 'في رنة يتساءلون' = ayah 40 from its first word."
 40,254.575,PASS_TIGHT,-34.1,0.225,0.075,,
 41,257.41,PASS,-37.5,0.44,0.38,,
 42,260.885,PASS,-39.6,0.635,0.325,,

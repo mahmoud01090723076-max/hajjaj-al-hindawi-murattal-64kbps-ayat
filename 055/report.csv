@@ -1,8 +1,8 @@
 boundary,time,status,level,tail,head,moved,note
-0,4.59,PASS_MAWSUL_VERIFIED,,0.11,0.41,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge | PASS_MAWSUL_VERIFIED: both cut files transcribed on the cut: file 055_000.mp3 = 'بسم الله الرحمن الرحيم' (basmala alone), 055_001.mp3 = 'أرحمن' = ayah 1 complete"
+0,4.59,PASS_MAWSUL_VERIFIED,,0.11,0.41,,"silence -12dB | mawsu_l: no silence before basmala, cut at word edge | PASS_MAWSUL_VERIFIED: both cut files transcribed on the cut: file 055000.mp3 = 'بسم الله الرحمن الرحيم' (basmala alone), 055001.mp3 = 'أرحمن' = ayah 1 complete"
 1,7.16,SNAP,-22.6,0.15,0.15,madd_end,SNAP: moved +0.320 s from 6.840 to the deepest point (-26.1 dB -> -34.5 dB)
 2,9.89,PASS_TIGHT,-30.8,0.26,0.04,,
-3,13.96,PASS_MAWSUL_VERIFIED,-15.3,0.15,0.15,madd_end,SNAP: moved +0.240 s from 13.720 to the deepest point (-26.2 dB -> -35.4 dB) | PASS_MAWSUL_VERIFIED: both cut files transcribed on the cut: 055_003.mp3 ends 'خلق الإنسان' = ayah 3 complete; 055_004.mp3 starts 'علمه البيان' = ayah 4 from its first word
+3,13.96,PASS_MAWSUL_VERIFIED,-15.3,0.15,0.15,madd_end,SNAP: moved +0.240 s from 13.720 to the deepest point (-26.2 dB -> -35.4 dB) | PASS_MAWSUL_VERIFIED: both cut files transcribed on the cut: 055003.mp3 ends 'خلق الإنسان' = ayah 3 complete; 055004.mp3 starts 'علمه البيان' = ayah 4 from its first word
 4,16.86,MAWSUL,-22.6,0.15,0.15,mawsu_l,
 5,21.56,PASS,-34.6,0.41,0.65,,
 6,26.5,PASS,-32.5,0.53,1.67,,
@@ -13,7 +13,7 @@ boundary,time,status,level,tail,head,moved,note
 11,57.885,PASS_TIGHT,-30.3,0.255,0.045,,
 12,62.595,PASS_TIGHT,-26.9,0.245,0.055,,
 13,70.365,PASS_TIGHT,-30.8,0.255,0.045,,
-14,78.8,PASS_MAWSUL_VERIFIED,-7.0,0.15,0.15,madd_end,SNAP: moved +0.320 s from 78.480 to the deepest point (-21.7 dB -> -28.5 dB) | PASS_MAWSUL_VERIFIED: both cut files transcribed on the cut: 055_014.mp3 ends 'كالفخار' = ayah 14 complete; 055_015.mp3 starts 'وخلق الجان' = ayah 15 from its first word
+14,78.8,PASS_MAWSUL_VERIFIED,-7.0,0.15,0.15,madd_end,SNAP: moved +0.320 s from 78.480 to the deepest point (-21.7 dB -> -28.5 dB) | PASS_MAWSUL_VERIFIED: both cut files transcribed on the cut: 055014.mp3 ends 'كالفخار' = ayah 14 complete; 055015.mp3 starts 'وخلق الجان' = ayah 15 from its first word
 15,89.34,PASS_TIGHT,-30.9,0.25,0.05,,
 16,96.93,PASS_TIGHT,-30.0,0.86,0.06,,
 17,102.95,SNAP,-15.4,0.15,0.15,madd_end,SNAP: moved +0.310 s from 102.640 to the deepest point (-19.5 dB -> -37.9 dB)
@@ -41,7 +41,7 @@ boundary,time,status,level,tail,head,moved,note
 39,287.655,PASS,-37.1,1.065,0.495,,
 40,295.755,PASS,-36.7,0.665,0.255,,
 41,305.06,PASS_TIGHT,-30.4,0.25,0.05,,
-42,312.565,PASS_MAWSUL_VERIFIED,-27.4,0.235,0.065,madd_end,SNAP: moved +0.240 s from 312.325 to the deepest point (-16.5 dB -> -34.5 dB) | PASS_MAWSUL_VERIFIED: both cut files transcribed on the cut: 055_042.mp3 ends 'فبأي آلاء ربك ما تكذبان' = ayah 42 complete; 055_043.mp3 starts 'هذه جهنم' = ayah 43 from its first word
+42,312.565,PASS_MAWSUL_VERIFIED,-27.4,0.235,0.065,madd_end,SNAP: moved +0.240 s from 312.325 to the deepest point (-16.5 dB -> -34.5 dB) | PASS_MAWSUL_VERIFIED: both cut files transcribed on the cut: 055042.mp3 ends 'فبأي آلاء ربك ما تكذبان' = ayah 42 complete; 055043.mp3 starts 'هذه جهنم' = ayah 43 from its first word
 43,320.045,PASS_TIGHT,-30.7,0.255,0.045,,
 44,326.2,PASS_TIGHT,-31.8,0.23,0.07,,
 45,333.855,PASS_TIGHT,-29.1,0.225,0.075,,
@@ -73,7 +73,7 @@ boundary,time,status,level,tail,head,moved,note
 71,533.98,PASS,-33.2,0.59,0.45,,
 72,540.435,PASS,-39.1,0.585,0.375,,
 73,549.25,PASS,-30.0,0.66,0.28,,
-74,561.645,PASS_MAWSUL_VERIFIED,-33.7,2.365,0.315,madd_end,SNAP: moved +0.260 s from 561.385 to the deepest point (-38.6 dB -> -44.7 dB) | PASS_MAWSUL_VERIFIED: both cut files transcribed on the cut: 055_074.mp3 ends 'لم يتمثن إنس قبلهم ولا جان' = ayah 74 complete; 055_075.mp3 starts 'فبأي آلاء' = ayah 75 from its first word
+74,561.645,PASS_MAWSUL_VERIFIED,-33.7,2.365,0.315,madd_end,SNAP: moved +0.260 s from 561.385 to the deepest point (-38.6 dB -> -44.7 dB) | PASS_MAWSUL_VERIFIED: both cut files transcribed on the cut: 055074.mp3 ends 'لم يتمثن إنس قبلهم ولا جان' = ayah 74 complete; 055075.mp3 starts 'فبأي آلاء' = ayah 75 from its first word
 75,568.865,PASS,-31.9,0.655,0.465,,
 76,577.295,PASS,-36.6,0.725,0.215,,
 77,585.585,PASS_TIGHT,-30.2,0.255,0.045,,

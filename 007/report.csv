@@ -39,7 +39,7 @@ boundary,time,status,level,tail,head,moved,note
 37,690.985,PASS,-29.4,0.615,0.525,,
 38,744.615,PASS,-30.3,0.495,0.485,,
 39,759.435,PASS,-31.5,0.455,0.325,,
-40,786.55,PINNED_LOW_SILENCE,-13.0,0.15,0.15,boundary_fix,"PINNED: madd_end snap inside the madd of 'المجرمين'; the head window merged 'من جهنم' into one token so the automatic presence test could not find 'من'. Cut verified by transcribing the two files: 007_040.mp3 ends '... وكذلك نجز المجرمين' (ayah 40 complete), 007_041.mp3 starts 'لهم من جهنم مهاد ومن فوقهم غواش' (ayah 41 complete). No split word, no repeated word."
+40,786.55,PINNED_LOW_SILENCE,-13.0,0.15,0.15,boundary_fix,"PINNED: madd_end snap inside the madd of 'المجرمين'; the head window merged 'من جهنم' into one token so the automatic presence test could not find 'من'. Cut verified by transcribing the two files: 007040.mp3 ends '... وكذلك نجز المجرمين' (ayah 40 complete), 007041.mp3 starts 'لهم من جهنم مهاد ومن فوقهم غواش' (ayah 41 complete). No split word, no repeated word."
 41,800.875,PASS,-33.0,0.605,0.575,,
 42,820.93,PASS,-34.3,0.595,3.935,boundary_fix,
 43,868.2,PASS,-37.1,0.63,1.41,,
@@ -170,7 +170,7 @@ boundary,time,status,level,tail,head,moved,note
 168,3473.28,PASS_TIGHT,-30.7,0.23,0.07,,
 169,3513.76,PASS,-36.4,0.56,0.44,,
 170,3525.29,PASS,-34.1,0.49,0.33,,
-171,3556.25,PINNED,-14.0,0.15,0.15,boundary_fix,"PINNED_LOW_SILENCE: mawsu_l join between 'تتقون' and 'وإذ' with no silence (measured: 'تتقون' runs to 3556.0, next onset 3556.02, level at the join -21 dB). Cutting at the 3556.0 dip split the word ('تتكو'); cutting at 3556.25, the word edge from the transcript, is complete on both sides: 007_171.mp3 ends '... وذكروا ما فيه لعلكم تتقون' (ayah 171 complete), 007_172.mp3 starts 'وإذ أخذ ربك من بني آدم من ظهورهم ذريتهم' (ayah 172 complete). No split word, no repeated word."
+171,3556.25,PINNED,-14.0,0.15,0.15,boundary_fix,"PINNED_LOW_SILENCE: mawsu_l join between 'تتقون' and 'وإذ' with no silence (measured: 'تتقون' runs to 3556.0, next onset 3556.02, level at the join -21 dB). Cutting at the 3556.0 dip split the word ('تتكو'); cutting at 3556.25, the word edge from the transcript, is complete on both sides: 007171.mp3 ends '... وذكروا ما فيه لعلكم تتقون' (ayah 171 complete), 007172.mp3 starts 'وإذ أخذ ربك من بني آدم من ظهورهم ذريتهم' (ayah 172 complete). No split word, no repeated word."
 172,3589.375,PASS,-30.0,0.575,0.565,,
 173,3612.97,PASS,-30.6,0.15,0.15,,
 174,3619.745,PASS_TIGHT,-25.3,0.245,0.055,,

@@ -86,7 +86,7 @@ boundary,time,status,level,tail,head,moved,note
 84,980.09,PASS,-40.2,0.72,0.28,,
 85,991.095,PASS,-39.0,0.705,0.475,,
 86,1021.51,PASS,-29.2,0.22,0.08,,
-87,1056.2,PINNED_LOW_SILENCE,-12.7,0.15,0.15,boundary_fix,"PINNED_LOW_SILENCE: madd_pass snapped this cut to the end of the stretched madd of 'السامري' (1056.19, level -32 dB) but the round-trip tail window merged the words and dropped 'ألقى', so the presence test failed while both sides are complete. Measured on the master: speech of 'السامري' fades below -27.7 dB at 1055.94, the dip runs to 1056.36, next onset after that. Transcription of the two files cut at 1056.20: 020_087.mp3 = '... ولكنّا حُمّلنا أوزارا من زينة القوم فقذفناها فكذلك ألقى السامري' (ayah 87 complete), 020_088.mp3 = 'فأخرج لهم عجلا جسدا له خوار فقالوا هذا إلهكم وإله موسى فنسي' (ayah 88 complete). No split word, no repeated word."
+87,1056.2,PINNED_LOW_SILENCE,-12.7,0.15,0.15,boundary_fix,"PINNED_LOW_SILENCE: madd_pass snapped this cut to the end of the stretched madd of 'السامري' (1056.19, level -32 dB) but the round-trip tail window merged the words and dropped 'ألقى', so the presence test failed while both sides are complete. Measured on the master: speech of 'السامري' fades below -27.7 dB at 1055.94, the dip runs to 1056.36, next onset after that. Transcription of the two files cut at 1056.20: 020087.mp3 = '... ولكنّا حُمّلنا أوزارا من زينة القوم فقذفناها فكذلك ألقى السامري' (ayah 87 complete), 020088.mp3 = 'فأخرج لهم عجلا جسدا له خوار فقالوا هذا إلهكم وإله موسى فنسي' (ayah 88 complete). No split word, no repeated word."
 88,1073.325,PASS,-29.7,0.275,0.425,,
 89,1086.005,PASS_TIGHT,-26.2,0.155,0.145,,
 90,1108.79,PASS,-35.0,0.43,0.65,boundary_fix,edges rebuilt from words.json

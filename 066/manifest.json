@@ -11,7 +11,7 @@
  "ayahs": [
   {
    "ayah": 0,
-   "file": "066_000.mp3",
+   "file": "066000.mp3",
    "start": 0.0,
    "end": 4.0,
    "duration": 4.0,
@@ -19,84 +19,84 @@
   },
   {
    "ayah": 1,
-   "file": "066_001.mp3",
+   "file": "066001.mp3",
    "start": 4.0,
    "end": 22.765,
    "duration": 18.765
   },
   {
    "ayah": 2,
-   "file": "066_002.mp3",
+   "file": "066002.mp3",
    "start": 22.765,
    "end": 34.525,
    "duration": 11.76
   },
   {
    "ayah": 3,
-   "file": "066_003.mp3",
+   "file": "066003.mp3",
    "start": 34.525,
    "end": 68.325,
    "duration": 33.8
   },
   {
    "ayah": 4,
-   "file": "066_004.mp3",
+   "file": "066004.mp3",
    "start": 68.325,
    "end": 96.165,
    "duration": 27.84
   },
   {
    "ayah": 5,
-   "file": "066_005.mp3",
+   "file": "066005.mp3",
    "start": 96.165,
    "end": 136.935,
    "duration": 40.77
   },
   {
    "ayah": 6,
-   "file": "066_006.mp3",
+   "file": "066006.mp3",
    "start": 136.935,
    "end": 171.74,
    "duration": 34.805
   },
   {
    "ayah": 7,
-   "file": "066_007.mp3",
+   "file": "066007.mp3",
    "start": 171.74,
    "end": 187.39,
    "duration": 15.65
   },
   {
    "ayah": 8,
-   "file": "066_008.mp3",
+   "file": "066008.mp3",
    "start": 187.39,
    "end": 261.35,
    "duration": 73.96
   },
   {
    "ayah": 9,
-   "file": "066_009.mp3",
+   "file": "066009.mp3",
    "start": 261.35,
    "end": 279.765,
    "duration": 18.415
   },
   {
    "ayah": 10,
-   "file": "066_010.mp3",
+   "file": "066010.mp3",
    "start": 279.765,
    "end": 315.57,
    "duration": 35.805
   },
   {
    "ayah": 11,
-   "file": "066_011.mp3",
+   "file": "066011.mp3",
    "start": 315.57,
    "end": 339.935,
    "duration": 24.365
   },
   {
    "ayah": 12,
-   "file": "066_012.mp3",
+   "file": "066012.mp3",
    "start": 339.935,
    "end": 379.35,
    "duration": 39.415
@@ -105,7 +105,7 @@
  "total_duration": 379.35,
  "source_duration": 379.35,
  "s0": 0.0,
- "basmala_file": "066_000.mp3",
+ "basmala_file": "066000.mp3",
  "tail_cut": {
   "from": 379.0,
   "to": 379.35,

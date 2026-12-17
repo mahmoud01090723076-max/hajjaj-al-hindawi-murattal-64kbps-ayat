@@ -11,7 +11,7 @@
  "ayahs": [
   {
    "ayah": 0,
-   "file": "091_000.mp3",
+   "file": "091000.mp3",
    "start": 0.0,
    "end": 3.99,
    "duration": 3.99,
@@ -19,105 +19,105 @@
   },
   {
    "ayah": 1,
-   "file": "091_001.mp3",
+   "file": "091001.mp3",
    "start": 3.99,
    "end": 6.99,
    "duration": 3.0
   },
   {
    "ayah": 2,
-   "file": "091_002.mp3",
+   "file": "091002.mp3",
    "start": 6.99,
    "end": 10.9,
    "duration": 3.91
   },
   {
    "ayah": 3,
-   "file": "091_003.mp3",
+   "file": "091003.mp3",
    "start": 10.9,
    "end": 15.045,
    "duration": 4.145
   },
   {
    "ayah": 4,
-   "file": "091_004.mp3",
+   "file": "091004.mp3",
    "start": 15.045,
    "end": 18.95,
    "duration": 3.905
   },
   {
    "ayah": 5,
-   "file": "091_005.mp3",
+   "file": "091005.mp3",
    "start": 18.95,
    "end": 24.255,
    "duration": 5.305
   },
   {
    "ayah": 6,
-   "file": "091_006.mp3",
+   "file": "091006.mp3",
    "start": 24.255,
    "end": 27.805,
    "duration": 3.55
   },
   {
    "ayah": 7,
-   "file": "091_007.mp3",
+   "file": "091007.mp3",
    "start": 27.805,
    "end": 32.7,
    "duration": 4.895
   },
   {
    "ayah": 8,
-   "file": "091_008.mp3",
+   "file": "091008.mp3",
    "start": 32.7,
    "end": 37.585,
    "duration": 4.886
   },
   {
    "ayah": 9,
-   "file": "091_009.mp3",
+   "file": "091009.mp3",
    "start": 37.585,
    "end": 42.27,
    "duration": 4.685
   },
   {
    "ayah": 10,
-   "file": "091_010.mp3",
+   "file": "091010.mp3",
    "start": 42.27,
    "end": 47.265,
    "duration": 4.995
   },
   {
    "ayah": 11,
-   "file": "091_011.mp3",
+   "file": "091011.mp3",
    "start": 47.265,
    "end": 51.64,
    "duration": 4.375
   },
   {
    "ayah": 12,
-   "file": "091_012.mp3",
+   "file": "091012.mp3",
    "start": 51.64,
    "end": 55.06,
    "duration": 3.42
   },
   {
    "ayah": 13,
-   "file": "091_013.mp3",
+   "file": "091013.mp3",
    "start": 55.06,
    "end": 63.43,
    "duration": 8.37
   },
   {
    "ayah": 14,
-   "file": "091_014.mp3",
+   "file": "091014.mp3",
    "start": 63.43,
    "end": 74.85,
    "duration": 11.42
   },
   {
    "ayah": 15,
-   "file": "091_015.mp3",
+   "file": "091015.mp3",
    "start": 74.85,
    "end": 78.23,
    "duration": 3.38
@@ -126,7 +126,7 @@
  "total_duration": 78.231,
  "source_duration": 78.23,
  "s0": 0.0,
- "basmala_file": "091_000.mp3",
+ "basmala_file": "091000.mp3",
  "tail_cut": {
   "from": 77.96,
   "to": 78.23,
